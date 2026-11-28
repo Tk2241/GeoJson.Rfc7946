@@ -16,46 +16,29 @@ public sealed class PositionJsonConverter : JsonConverter<Position>
     {
         if (reader.TokenType != JsonTokenType.StartArray)
         {
-            throw new JsonException("Expected start of array for Position.");
+            throw new JsonException("Expected array for Position.");
         }
         
-        int position = 0;
+        Span<double?> position = stackalloc double?[3];
 
-        double longitude = 0;
-        double latitude = 0;
-        double? altitude = null;
-
-        while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+        for (int i = 0; reader.Read() && reader.TokenType != JsonTokenType.EndArray; i++)
         {
             if (reader.TokenType != JsonTokenType.Number)
             {
                 throw new JsonException("A value in position array is not a number.");
             }
-
-            switch (position)
+            else if (i > position.Length)
             {
-                case LongitudeIndex:
-                    longitude = reader.GetDouble();
-                    break;
-                case LatitudeIndex:
-                    latitude = reader.GetDouble();
-                    break;
-                case AltitudeIndex:
-                    altitude = reader.GetDouble();
-                    break;
-                default:
-                    continue;
+                continue;
             }
 
-            position++;
+            position[i] = reader.GetDouble();
         }
 
-        if (position < 2)
-        {
-            throw new JsonException("Expected at least two elements in Position array.");
-        }
-
-        return new Position(latitude, longitude, altitude);
+        return new Position(
+            Longitude: position[0] ?? throw new JsonException("Expected at least two elements in Position array."), 
+            Latitude: position[1] ?? throw new JsonException("Expected at least two elements in Position array."), 
+            Altitude: position[2]);
     }
 
     public override void Write(Utf8JsonWriter writer, Position value, JsonSerializerOptions options)

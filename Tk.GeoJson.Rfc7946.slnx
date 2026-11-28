@@ -2,5 +2,6 @@
   <Folder Name="/Solution Items/">
     <File Path="README.md" />
   </Folder>
+  <Project Path="Tk.GeoJson.Rfc7946.Tests/Tk.GeoJson.Rfc7946.Tests.csproj" Id="9cefe7fa-bfd2-4ba6-8aa5-9bcd7c977674" />
   <Project Path="Tk.GeoJson.Rfc7946/Tk.GeoJson.Rfc7946.csproj" />
 </Solution>

@@ -1,0 +1,77 @@
+﻿using System.Text.Json;
+
+namespace Tk.GeoJson.Rfc7946.Tests;
+
+public class PositionSerializationTests
+{
+    public static IEnumerable<TheoryDataRow<Position, string>> SerializeTestData => 
+        [
+            new(new Position(86.925278, 27.988056), "[86.925278,27.988056]"),
+            new(new Position(86.925278, 27.988056, 8848.86), "[86.925278,27.988056,8848.86]")
+        ];
+
+    public static IEnumerable<TheoryDataRow<string, Position>> DeserializeTestData =>
+        [
+            new("[86.925278, 27.988056]", new Position(86.925278, 27.988056)),
+            new("[86.925278, 27.988056, 8848.86]", new Position(86.925278, 27.988056, 8848.86))
+        ];
+
+    [Theory]
+    [MemberData(nameof(SerializeTestData))]
+    public void Serialize_WithPosition_ReturnsJsonArrayString(Position pos, string expectedJson)
+    {
+        string resultJson = JsonSerializer.Serialize(pos);
+        Assert.Equal(expectedJson, resultJson);
+    }
+
+    [Theory]
+    [MemberData(nameof(DeserializeTestData))]
+    public void Deserialize_WithPositionString_ReturnsPosition(string inputJson, Position expectedPos)
+    {
+        var result = JsonSerializer.Deserialize<Position>(inputJson);
+        Assert.Equivalent(expectedPos, result);
+    }
+
+    [Fact]
+    public void Deserialize_WithInvalidJsonType_ThrowsJsonException()
+    {
+        string json = """
+            {
+                "testProp": 1,
+                "testProp2": "string"
+            }
+            """;
+
+        JsonException ex = Assert.Throws<JsonException>(() =>
+        {
+            JsonSerializer.Deserialize<Position>(json);
+        });
+
+        Assert.Equal("Expected array for Position.", ex.Message);
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("[1.1]")]
+    public void Deserialize_WithInvalidLength_ThrowsJsonException(string json)
+    {
+        JsonException ex = Assert.Throws<JsonException>(() =>
+        {
+            JsonSerializer.Deserialize<Position>(json);
+        });
+
+        Assert.Equal("Expected at least two elements in Position array.", ex.Message);
+    }
+
+    [Fact]
+    public void Deserialize_WithInvalidElementType_ThrowsJsonException()
+    {
+        string json = @"[1, ""test string""]";
+        JsonException ex = Assert.Throws<JsonException>(() =>
+        {
+            JsonSerializer.Deserialize<Position>(json);
+        });
+
+        Assert.Equal("A value in position array is not a number.", ex.Message);
+    }
+}
