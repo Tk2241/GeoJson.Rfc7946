@@ -76,7 +76,7 @@ internal static class GeometryGeoJsonObjectFactory
             GeoJsonObjectTypes.Polygon => root.Deserialize<Polygon>(options),
             GeoJsonObjectTypes.MultiPolygon => root.Deserialize<MultiPolygon>(options),
             GeoJsonObjectTypes.GeometryCollection => root.Deserialize<GeometryCollection>(options),
-            _ => null
+            _ => throw new NotSupportedException("The proivded geojson type is not a valid geometry type.")
         };
     }
 }
