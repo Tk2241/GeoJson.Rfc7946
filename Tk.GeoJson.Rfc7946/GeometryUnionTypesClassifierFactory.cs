@@ -10,16 +10,21 @@ namespace Tk.GeoJson.Rfc7946;
 /// </summary>
 public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFactory
 {
-    private readonly IReadOnlyDictionary<GeoJsonObjectTypes, Type> _geometryTypesLookup = new Dictionary<GeoJsonObjectTypes, Type>()
+    private readonly IReadOnlyDictionary<GeoJsonObjectTypes, Type> _geometryTypesLookup;
+
+    public GeometryUnionTypesClassifierFactory()
     {
-        [GeoJsonObjectTypes.Point] = typeof(Point),
-        [GeoJsonObjectTypes.MultiPoint] = typeof(MultiPoint),
-        [GeoJsonObjectTypes.LineString] = typeof(LineString),
-        [GeoJsonObjectTypes.MultiLineString] = typeof(MultiLineString),
-        [GeoJsonObjectTypes.Polygon] = typeof(Polygon),
-        [GeoJsonObjectTypes.MultiPolygon] = typeof(MultiPolygon),
-        [GeoJsonObjectTypes.GeometryCollection] = typeof(GeometryCollection)
-    };
+        _geometryTypesLookup = new Dictionary<GeoJsonObjectTypes, Type>()
+        {
+            [GeoJsonObjectTypes.Point] = typeof(Point),
+            [GeoJsonObjectTypes.MultiPoint] = typeof(MultiPoint),
+            [GeoJsonObjectTypes.LineString] = typeof(LineString),
+            [GeoJsonObjectTypes.MultiLineString] = typeof(MultiLineString),
+            [GeoJsonObjectTypes.Polygon] = typeof(Polygon),
+            [GeoJsonObjectTypes.MultiPolygon] = typeof(MultiPolygon),
+            [GeoJsonObjectTypes.GeometryCollection] = typeof(GeometryCollection)
+        };
+    }
 
     public override bool CanClassify(JsonTypeClassifierContext context)
     {
