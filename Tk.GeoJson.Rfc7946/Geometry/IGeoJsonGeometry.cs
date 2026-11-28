@@ -7,8 +7,8 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// An interface representing a geometry GeoJSON type.
 /// </summary>
 /// <remarks>
-/// You should not directly implement this interface. Implementing this interface directly implies extending the type property which is not supported in rfc 7946.
-/// Attempting to serialize or deserialize a a custom <see cref="IGeoJsonGeometry"/> type will result in <see cref="NotSupportedException"/> being thrown.
+/// You should only implement this interface if you are defining a geometry union type. Implementing this interface to add custom GeoJSON geometry types is not supported in Rfc 7946
+/// and doing this will result in <see cref="GeometryGeoJsonConverter"/> throwing <see cref="NotSupportedException"/>.
 /// </remarks>
 [JsonConverter(typeof(GeometryGeoJsonConverter))]
 public interface IGeoJsonGeometry
