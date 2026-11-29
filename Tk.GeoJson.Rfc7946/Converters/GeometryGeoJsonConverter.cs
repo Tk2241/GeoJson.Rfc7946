@@ -7,9 +7,10 @@ namespace Tk.GeoJson.Rfc7946.Converters;
 /// <summary>
 /// A <see cref="JsonConverter"/> that is responsible for converting an <see cref="IGeoJsonGeometry"/> to and from a JSON object that is representing a geometry GeoJSON type.
 /// </summary>
-public sealed class GeometryGeoJsonConverter : JsonConverter<IGeoJsonGeometry>
+public closed class GeometryGeoJsonConverter<TGeometry> : JsonConverter<TGeometry>
+    where TGeometry: IGeoJsonGeometry
 {
-    public override IGeoJsonGeometry? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override TGeometry? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.StartObject)
         {
@@ -28,10 +29,10 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<IGeoJsonGeometry>
             throw new JsonException($"Invalid GeoJSON type: {unparsedType}");
         }
 
-        return GeometryGeoJsonObjectFactory.Create(document, type, options);
+        return (TGeometry?)GeometryGeoJsonObjectFactory.Create(document, type, options);
     }
 
-    public override void Write(Utf8JsonWriter writer, IGeoJsonGeometry value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, TGeometry value, JsonSerializerOptions options)
     {
         switch (value)
         {
@@ -61,6 +62,9 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<IGeoJsonGeometry>
         }
     }
 }
+
+public sealed class GeometryInterfaceJsonConverter : GeometryGeoJsonConverter<IGeoJsonGeometry>;
+public sealed class GeometryGeoJsonObjectConverter : GeometryGeoJsonConverter<GeometryGeoJsonObject>;
 
 internal static class GeometryGeoJsonObjectFactory
 {

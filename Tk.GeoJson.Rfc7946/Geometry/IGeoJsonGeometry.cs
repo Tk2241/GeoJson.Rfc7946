@@ -8,9 +8,9 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </summary>
 /// <remarks>
 /// You should only implement this interface if you are defining a geometry union type. Implementing this interface to add custom GeoJSON geometry types is not supported in Rfc 7946
-/// and doing this will result in <see cref="GeometryGeoJsonConverter"/> throwing <see cref="NotSupportedException"/>.
+/// and doing this will result in <see cref="GeometryGeoJsonConverter{TGeometry}"/> throwing <see cref="NotSupportedException"/>.
 /// </remarks>
-[JsonConverter(typeof(GeometryGeoJsonConverter))]
+[JsonConverter(typeof(GeometryInterfaceJsonConverter))]
 public interface IGeoJsonGeometry
 {
     /// <summary>
@@ -24,7 +24,7 @@ public interface IGeoJsonGeometry
 /// <summary>
 /// An abstract class representing the standard geometry GeoJSON types.
 /// </summary>
-[JsonConverter(typeof(GeometryGeoJsonConverter))]
+[JsonConverter(typeof(GeometryGeoJsonObjectConverter))]
 public closed class GeometryGeoJsonObject : GeoJsonObject, IGeoJsonGeometry
 {
     protected GeometryGeoJsonObject(BoundingBox? bbox) : base(bbox)
