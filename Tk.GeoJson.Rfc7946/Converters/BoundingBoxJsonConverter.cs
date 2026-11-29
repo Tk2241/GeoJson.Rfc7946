@@ -28,6 +28,12 @@ public sealed class BoundingBoxJsonConverter : JsonConverter<BoundingBox>
 
     public override void Write(Utf8JsonWriter writer, BoundingBox value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value, options);
+        writer.WriteStartArray();
+        foreach (double bboxLine in value)
+        {
+            writer.WriteNumberValue(bboxLine);
+        }
+
+        writer.WriteEndArray();
     }
 }
