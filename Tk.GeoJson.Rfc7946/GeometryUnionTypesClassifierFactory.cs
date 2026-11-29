@@ -12,15 +12,9 @@ public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFact
 {
     public override bool CanClassify(JsonTypeClassifierContext context)
     {
-        Type geometryAbstractClass = typeof(GeometryGeoJsonObject);
-
         return context.Kind == JsonTypeClassifierKind.Union 
             && typeof(IGeoJsonGeometry).IsAssignableFrom(context.DeclaringType)
-            && context.UnionCases.All(unionCase =>
-            {
-                return geometryAbstractClass.IsAssignableFrom(unionCase.CaseType)
-                    && unionCase.CaseType != geometryAbstractClass; 
-            });
+            && context.UnionCases.All(unionCase => unionCase.CaseType.IsSubclassOf(typeof(GeometryGeoJsonObject)));
     }
 
     public override JsonTypeClassifier CreateJsonClassifier(JsonTypeClassifierContext context, JsonSerializerOptions options)
