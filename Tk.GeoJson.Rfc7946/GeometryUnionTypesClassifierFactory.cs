@@ -10,11 +10,16 @@ namespace Tk.GeoJson.Rfc7946;
 /// </summary>
 public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFactory
 {
-    private readonly IReadOnlyDictionary<GeoJsonObjectTypes, Type> _geometryTypesLookup;
-
-    public GeometryUnionTypesClassifierFactory()
+    public override bool CanClassify(JsonTypeClassifierContext context)
     {
-        _geometryTypesLookup = new Dictionary<GeoJsonObjectTypes, Type>()
+        return context.Kind == JsonTypeClassifierKind.Union 
+            && typeof(IGeoJsonGeometry).IsAssignableFrom(context.DeclaringType)
+            && context.UnionCases.All(unionCase => typeof(GeometryGeoJsonObject).IsAssignableFrom(unionCase.CaseType));
+    }
+
+    public override JsonTypeClassifier CreateJsonClassifier(JsonTypeClassifierContext context, JsonSerializerOptions options)
+    {
+        Dictionary<GeoJsonObjectTypes, Type> geometryTypes = new()
         {
             [GeoJsonObjectTypes.Point] = typeof(Point),
             [GeoJsonObjectTypes.MultiPoint] = typeof(MultiPoint),
@@ -24,19 +29,7 @@ public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFact
             [GeoJsonObjectTypes.MultiPolygon] = typeof(MultiPolygon),
             [GeoJsonObjectTypes.GeometryCollection] = typeof(GeometryCollection)
         };
-    }
 
-    public override bool CanClassify(JsonTypeClassifierContext context)
-    {
-        HashSet<Type> geometryTypes = [.. _geometryTypesLookup.Values];
-
-        return context.Kind == JsonTypeClassifierKind.Union 
-            && typeof(IGeoJsonGeometry).IsAssignableFrom(context.DeclaringType)
-            && context.UnionCases.All(unionCase => geometryTypes.Contains(unionCase.CaseType));
-    }
-
-    public override JsonTypeClassifier CreateJsonClassifier(JsonTypeClassifierContext context, JsonSerializerOptions options)
-    {
         return (ref reader) =>
         {
             if (reader.TokenType != JsonTokenType.StartObject)
@@ -57,7 +50,7 @@ public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFact
                 throw new NotSupportedException(@$"""{typeValue}"" is not a supported value for ""type""");
             }
 
-            return _geometryTypesLookup.GetValueOrDefault(type);
+            return geometryTypes.GetValueOrDefault(type);
         };
     }
 }

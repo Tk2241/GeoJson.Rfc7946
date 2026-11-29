@@ -19,3 +19,16 @@ public interface IGeoJsonGeometry
     [JsonPropertyName("type")]
     public GeoJsonObjectTypes Type { get; }
 }
+
+
+/// <summary>
+/// An abstract class representing the standard geometry GeoJSON types.
+/// </summary>
+[JsonConverter(typeof(GeometryGeoJsonConverter))]
+public closed class GeometryGeoJsonObject : GeoJsonObject, IGeoJsonGeometry
+{
+    protected GeometryGeoJsonObject(BoundingBox? bbox) : base(bbox)
+    {
+        
+    }
+}

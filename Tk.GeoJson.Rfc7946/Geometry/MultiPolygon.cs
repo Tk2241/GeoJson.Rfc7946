@@ -5,7 +5,7 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// <summary>
 /// A geometry GeoJSON type representing a collection of polygons.
 /// </summary>
-public class MultiPolygon : GeoJsonObject, IGeoJsonGeometry
+public class MultiPolygon : GeometryGeoJsonObject
 {
     public MultiPolygon(IList<PolygonCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
     {

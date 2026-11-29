@@ -5,7 +5,7 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// <summary>
 /// A geometry GeoJSON type representing a collection of positions.
 /// </summary>
-public class MultiPoint : GeoJsonObject, IGeoJsonGeometry
+public class MultiPoint : GeometryGeoJsonObject
 {
     public MultiPoint(IList<Position> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
