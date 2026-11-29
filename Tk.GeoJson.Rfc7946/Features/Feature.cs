@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Geometry;
 
 namespace Tk.GeoJson.Rfc7946.Features;
@@ -20,6 +21,11 @@ public class Feature<TGeometry, TProperties> : GeoJsonObject
     public Feature(TGeometry geometry, TProperties properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) 
         : base(bbox)
     {
+        if (geometry is not GeometryGeoJsonObject or not IUnion)
+        {
+            throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
+        }
+
         Id = id;
         Geometry = geometry;
         Properties = properties;

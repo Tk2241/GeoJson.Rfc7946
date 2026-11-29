@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Geometry;
 
 namespace Tk.GeoJson.Rfc7946.Features;
@@ -15,6 +16,13 @@ public class FeatureCollection<TFeatureGeometry, TFeatureProperties> : GeoJsonOb
     public FeatureCollection(IList<Feature<TFeatureGeometry, TFeatureProperties>> features, BoundingBox? bbox = null) 
         : base(bbox)
     {
+        Type featureGeometry = typeof(TFeatureGeometry);
+
+        if (!featureGeometry.IsSubclassOf(typeof(GeometryGeoJsonObject)) || !featureGeometry.IsAssignableTo(typeof(IUnion)))
+        {
+            throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
+        }
+
         Features = features;
     }
 
