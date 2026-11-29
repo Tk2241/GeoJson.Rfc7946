@@ -15,6 +15,14 @@ public sealed class PolygonJsonConverter : JsonConverter<PolygonCoordinates>
 
     public override void Write(Utf8JsonWriter writer, PolygonCoordinates value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value, options);
+        LinearRingJsonConverter linearRingConverter = new();
+
+        writer.WriteStartArray();
+        foreach (LinearRingCoordinates linearRing in value)
+        {
+            linearRingConverter.Write(writer, linearRing, options);
+        }
+
+        writer.WriteEndArray();
     }
 }

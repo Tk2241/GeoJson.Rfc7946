@@ -26,6 +26,14 @@ public sealed class LinearRingJsonConverter : JsonConverter<LinearRingCoordinate
 
     public override void Write(Utf8JsonWriter writer, LinearRingCoordinates value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value, options);
+        PositionJsonConverter positionConverter = new();
+
+        writer.WriteStartArray();
+        foreach (Position position in value)
+        {
+            positionConverter.Write(writer, position, options);
+        }
+
+        writer.WriteEndArray();
     }
 }

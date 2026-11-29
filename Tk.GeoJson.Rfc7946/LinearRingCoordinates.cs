@@ -8,7 +8,7 @@ public sealed class LinearRingCoordinates : LineStringCoordinates
 {
     public LinearRingCoordinates(IList<Position> items) : base(items)
     { 
-        if (Count < 4 || items[0] != items[^1])
+        if (items.Count < 4 || items[0] != items[^1])
         {
             throw new ArgumentException("A valid linear ring must have at least 4 positions and the first and last positions must be equal.");
         }

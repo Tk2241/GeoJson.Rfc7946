@@ -20,6 +20,14 @@ public sealed class LineStringJsonConverter : JsonConverter<LineStringCoordinate
 
     public override void Write(Utf8JsonWriter writer, LineStringCoordinates value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value, options);
+        PositionJsonConverter positionConverter = new();
+
+        writer.WriteStartArray();
+        foreach (Position position in value)
+        {
+            positionConverter.Write(writer, position, options);
+        }
+
+        writer.WriteEndArray();
     }
 }
