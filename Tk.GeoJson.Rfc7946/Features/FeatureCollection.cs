@@ -18,7 +18,7 @@ public class FeatureCollection<TFeatureGeometry, TFeatureProperties> : GeoJsonOb
     {
         Type featureGeometry = typeof(TFeatureGeometry);
 
-        if (!featureGeometry.IsSubclassOf(typeof(GeometryGeoJsonObject)) && !featureGeometry.IsAssignableTo(typeof(IUnion)))
+        if (!featureGeometry.IsAssignableTo(typeof(GeometryGeoJsonObject)) && !featureGeometry.IsAssignableTo(typeof(IUnion)))
         {
             throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
         }
