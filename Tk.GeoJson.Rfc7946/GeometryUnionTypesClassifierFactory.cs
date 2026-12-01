@@ -30,12 +30,8 @@ public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFact
 
     public override JsonTypeClassifier CreateJsonClassifier(JsonTypeClassifierContext context, JsonSerializerOptions options)
     {
-        HashSet<Type> unionCaseTypes = context.UnionCases
-            .Select(uc => uc.CaseType)
-            .ToHashSet();
-        
         IReadOnlyDictionary<GeoJsonObjectTypes, Type> allowedGeometryTypes = _supportedGeometryTypes
-            .Where(kvp => unionCaseTypes.Contains(kvp.Value))
+            .Where(kvp => context.UnionCases.Any(unionCase => unionCase.CaseType == kvp.Value))
             .ToDictionary();
 
         return (ref reader) =>
