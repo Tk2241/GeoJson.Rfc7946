@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Geometry;
 
@@ -17,10 +18,20 @@ public class FeatureCollection<TFeatureGeometry, TFeatureProperties> : GeoJsonOb
         : base(bbox)
     {
         Type featureGeometry = typeof(TFeatureGeometry);
+        bool isUnion = featureGeometry.IsAssignableTo(typeof(IUnion));
 
-        if (!featureGeometry.IsAssignableTo(typeof(GeometryGeoJsonObject)) && !featureGeometry.IsAssignableTo(typeof(IUnion)))
+        if (!featureGeometry.IsAssignableTo(typeof(GeometryGeoJsonObject)) && !isUnion)
         {
             throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
+        }
+
+        if (isUnion)
+        {
+            var typeClassifier = featureGeometry.GetCustomAttribute<JsonUnionAttribute>(false);
+            if (typeClassifier == null || typeClassifier.TypeClassifier != typeof(GeometryUnionTypesClassifierFactory))
+            {
+                throw new ArgumentException("A geometry union must use the GeometryUnionTypesClassifierFactory as a json union type classifier.");
+            }
         }
 
         Features = features;
