@@ -17,7 +17,6 @@ public readonly union FeatureIdentifier(string, double);
 /// <typeparam name="TProperties">The type representing the Properties property. Can be nullable.</typeparam>
 public class Feature<TGeometry, TProperties> : GeoJsonObject
     where TGeometry : IGeoJsonGeometry?
-    where TProperties : class?
 {
     public Feature(TGeometry geometry, TProperties properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) 
         : base(bbox)

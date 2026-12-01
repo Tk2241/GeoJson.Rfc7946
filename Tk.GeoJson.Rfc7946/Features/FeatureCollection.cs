@@ -12,7 +12,6 @@ namespace Tk.GeoJson.Rfc7946.Features;
 /// <typeparam name="TFeatureProperties">The type used for each feature Properties property. Can be nullable.</typeparam>
 public class FeatureCollection<TFeatureGeometry, TFeatureProperties> : GeoJsonObject
     where TFeatureGeometry : IGeoJsonGeometry?
-    where TFeatureProperties : class?
 {
     public FeatureCollection(IList<Feature<TFeatureGeometry, TFeatureProperties>> features, BoundingBox? bbox = null) 
         : base(bbox)
