@@ -32,7 +32,7 @@ public class Feature<TGeometry, TProperties> : GeoJsonObject
             var unionAttribute = typeof(TGeometry).GetCustomAttribute<JsonUnionAttribute>(false);
             if (unionAttribute == null || unionAttribute.TypeClassifier != typeof(GeometryUnionTypesClassifierFactory))
             {
-                throw new ArgumentException("Geometry union type must register GeometryUnionTypesClassifierFactory as its type classifier.");
+                throw new ArgumentException($"Geometry union type must register {nameof(GeometryUnionTypesClassifierFactory)} as its type classifier.");
             }
         }
 

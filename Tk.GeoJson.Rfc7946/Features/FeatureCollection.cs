@@ -30,7 +30,7 @@ public class FeatureCollection<TFeatureGeometry, TFeatureProperties> : GeoJsonOb
             var typeClassifier = featureGeometry.GetCustomAttribute<JsonUnionAttribute>(false);
             if (typeClassifier == null || typeClassifier.TypeClassifier != typeof(GeometryUnionTypesClassifierFactory))
             {
-                throw new ArgumentException("A geometry union must use the GeometryUnionTypesClassifierFactory as a json union type classifier.");
+                throw new ArgumentException($"A geometry union must use the {nameof(GeometryUnionTypesClassifierFactory)} as a json union type classifier.");
             }
         }
 
