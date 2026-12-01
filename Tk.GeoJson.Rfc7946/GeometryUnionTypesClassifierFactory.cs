@@ -10,6 +10,17 @@ namespace Tk.GeoJson.Rfc7946;
 /// </summary>
 public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFactory
 {
+    private static readonly IReadOnlyDictionary<GeoJsonObjectTypes, Type> _supportedGeometryTypes = new Dictionary<GeoJsonObjectTypes, Type>()
+    {
+        [GeoJsonObjectTypes.Point] = typeof(Point),
+        [GeoJsonObjectTypes.MultiPoint] = typeof(MultiPoint),
+        [GeoJsonObjectTypes.LineString] = typeof(LineString),
+        [GeoJsonObjectTypes.MultiLineString] = typeof(MultiLineString),
+        [GeoJsonObjectTypes.Polygon] = typeof(Polygon),
+        [GeoJsonObjectTypes.MultiPolygon] = typeof(MultiPolygon),
+        [GeoJsonObjectTypes.GeometryCollection] = typeof(GeometryCollection)
+    };
+
     public override bool CanClassify(JsonTypeClassifierContext context)
     {
         return context.Kind == JsonTypeClassifierKind.Union 
@@ -19,16 +30,13 @@ public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFact
 
     public override JsonTypeClassifier CreateJsonClassifier(JsonTypeClassifierContext context, JsonSerializerOptions options)
     {
-        Dictionary<GeoJsonObjectTypes, Type> geometryTypes = new()
-        {
-            [GeoJsonObjectTypes.Point] = typeof(Point),
-            [GeoJsonObjectTypes.MultiPoint] = typeof(MultiPoint),
-            [GeoJsonObjectTypes.LineString] = typeof(LineString),
-            [GeoJsonObjectTypes.MultiLineString] = typeof(MultiLineString),
-            [GeoJsonObjectTypes.Polygon] = typeof(Polygon),
-            [GeoJsonObjectTypes.MultiPolygon] = typeof(MultiPolygon),
-            [GeoJsonObjectTypes.GeometryCollection] = typeof(GeometryCollection)
-        };
+        HashSet<Type> unionCaseTypes = context.UnionCases
+            .Select(uc => uc.CaseType)
+            .ToHashSet();
+        
+        IReadOnlyDictionary<GeoJsonObjectTypes, Type> allowedGeometryTypes = _supportedGeometryTypes
+            .Where(kvp => unionCaseTypes.Contains(kvp.Value))
+            .ToDictionary();
 
         return (ref reader) =>
         {
@@ -50,7 +58,7 @@ public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFact
                 throw new NotSupportedException(@$"""{typeValue}"" is not a supported value for ""type""");
             }
 
-            return geometryTypes.GetValueOrDefault(type);
+            return allowedGeometryTypes.GetValueOrDefault(type);
         };
     }
 }
