@@ -5,12 +5,11 @@ using Tk.GeoJson.Rfc7946.Geometry;
 namespace Tk.GeoJson.Rfc7946.Converters;
 
 /// <summary>
-/// A <see cref="JsonConverter"/> that is responsible for converting an <see cref="IGeoJsonGeometry"/> to and from a JSON object that is representing a geometry GeoJSON type.
+/// A <see cref="JsonConverter"/> that is responsible for converting an <see cref="GeometryGeoJsonObject"/> to and from a JSON object that is representing a geometry GeoJSON type.
 /// </summary>
-public closed class GeometryGeoJsonConverter<TGeometry> : JsonConverter<TGeometry>
-    where TGeometry: IGeoJsonGeometry
+public sealed class GeometryGeoJsonConverter : JsonConverter<GeometryGeoJsonObject>
 {
-    public override TGeometry? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override GeometryGeoJsonObject? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.StartObject)
         {
@@ -29,10 +28,10 @@ public closed class GeometryGeoJsonConverter<TGeometry> : JsonConverter<TGeometr
             throw new JsonException($"Invalid GeoJSON type: {unparsedType}");
         }
 
-        return (TGeometry?)GeometryGeoJsonObjectFactory.Create(document, type, options);
+        return (GeometryGeoJsonObject?)GeometryGeoJsonObjectFactory.Create(document, type, options);
     }
 
-    public override void Write(Utf8JsonWriter writer, TGeometry value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, GeometryGeoJsonObject value, JsonSerializerOptions options)
     {
         switch (value)
         {
@@ -62,9 +61,6 @@ public closed class GeometryGeoJsonConverter<TGeometry> : JsonConverter<TGeometr
         }
     }
 }
-
-public sealed class GeometryInterfaceJsonConverter : GeometryGeoJsonConverter<IGeoJsonGeometry>;
-public sealed class GeometryGeoJsonObjectConverter : GeometryGeoJsonConverter<GeometryGeoJsonObject>;
 
 internal static class GeometryGeoJsonObjectFactory
 {

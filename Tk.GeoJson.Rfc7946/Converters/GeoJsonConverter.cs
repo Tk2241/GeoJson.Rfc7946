@@ -56,7 +56,7 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
                 break;
 
             case GeometryGeoJsonObject geometry:
-                GeometryGeoJsonObjectConverter converter = new();
+                GeometryGeoJsonConverter converter = new();
                 converter.Write(writer, geometry, options);
                 break;
 
