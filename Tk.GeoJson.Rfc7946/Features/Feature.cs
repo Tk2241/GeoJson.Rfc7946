@@ -61,15 +61,6 @@ public class Feature<TGeometry, TProperties> : GeoJsonObject
 }
 
 /// <inheritdoc/>
-/// <typeparam name="TProperties">The type representing "properties".</typeparam>
-public class Feature<TProperties> : Feature<GeometryGeoJsonObject?, TProperties>
-{
-    public Feature(GeometryGeoJsonObject? geometry, TProperties properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) : base(geometry, properties, id, bbox)
-    {
-    }
-}
-
-/// <inheritdoc/>
 public class Feature : Feature<GeometryGeoJsonObject?, JsonObject?>
 {
     public Feature(GeometryGeoJsonObject? geometry, JsonObject? properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) : base(geometry, properties, id, bbox)
