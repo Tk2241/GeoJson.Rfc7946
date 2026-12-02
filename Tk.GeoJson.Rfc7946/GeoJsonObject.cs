@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Converters;
 using Tk.GeoJson.Rfc7946.Features;
 using Tk.GeoJson.Rfc7946.Geometry;
@@ -42,10 +41,4 @@ public abstract class GeoJsonObject
     [JsonPropertyName("bbox")]
     [JsonPropertyOrder(1)]
     public BoundingBox? BBox { get; }
-
-    /// <summary>
-    /// Rfc 7946 allows for nonstandard properties to be included in GeoJSON objects. This property will contain the unmapped properties or null if none exists.
-    /// </summary>
-    [JsonExtensionData]
-    public IReadOnlyDictionary<string, JsonElement>? UnmappedForeignMembers { get; set; } = null;
 }
