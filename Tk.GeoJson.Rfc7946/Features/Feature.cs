@@ -1,5 +1,5 @@
-﻿using System.Reflection;
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Geometry;
 
@@ -11,7 +11,7 @@ namespace Tk.GeoJson.Rfc7946.Features;
 public readonly union FeatureIdentifier(string, double);
 
 /// <summary>
-/// Represents a Feature GeoJSON object type.
+/// A GeoJSON type used to represent spacially bound data.
 /// </summary>
 /// <typeparam name="TGeometry">The type representing the Geometry property. Can be nullable.</typeparam>
 /// <typeparam name="TProperties">The type representing the Properties property. Can be nullable.</typeparam>
@@ -24,15 +24,6 @@ public class Feature<TGeometry, TProperties> : GeoJsonObject
         if (geometry is not GeometryGeoJsonObject and not IUnion)
         {
             throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
-        }
-
-        if (geometry is IUnion)
-        {
-            var unionAttribute = typeof(TGeometry).GetCustomAttribute<JsonUnionAttribute>(false);
-            if (unionAttribute == null || unionAttribute.TypeClassifier != typeof(GeometryUnionTypesClassifierFactory))
-            {
-                throw new ArgumentException($"Geometry union type must register {nameof(GeometryUnionTypesClassifierFactory)} as its type classifier.");
-            }
         }
 
         Id = id;
@@ -67,4 +58,21 @@ public class Feature<TGeometry, TProperties> : GeoJsonObject
     [JsonPropertyName("properties")]
     [JsonPropertyOrder(3)]
     public TProperties Properties { get; }
+}
+
+/// <inheritdoc/>
+/// <typeparam name="TProperties">The type representing "properties".</typeparam>
+public class Feature<TProperties> : Feature<GeometryGeoJsonObject?, TProperties>
+{
+    public Feature(GeometryGeoJsonObject? geometry, TProperties properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) : base(geometry, properties, id, bbox)
+    {
+    }
+}
+
+/// <inheritdoc/>
+public class Feature : Feature<GeometryGeoJsonObject?, JsonObject?>
+{
+    public Feature(GeometryGeoJsonObject? geometry, JsonObject? properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) : base(geometry, properties, id, bbox)
+    {
+    }
 }

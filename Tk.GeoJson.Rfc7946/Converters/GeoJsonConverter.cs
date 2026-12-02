@@ -1,5 +1,4 @@
 ﻿using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Features;
 using Tk.GeoJson.Rfc7946.Geometry;
@@ -33,9 +32,9 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
         return geoJsonType switch
         {
             GeoJsonObjectTypes.Feature => document.RootElement
-                .Deserialize<Feature<IGeoJsonGeometry?, JsonObject?>>(options),
+                .Deserialize<Feature>(options),
             GeoJsonObjectTypes.FeatureCollection => document.RootElement
-                .Deserialize<FeatureCollection<IGeoJsonGeometry?, JsonObject?>>(options),
+                .Deserialize<FeatureCollection>(options),
             _ => (GeoJsonObject?)GeometryGeoJsonObjectFactory.Create(document, geoJsonType, options),
         };
     }

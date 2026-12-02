@@ -1,12 +1,12 @@
-﻿using System.Reflection;
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Geometry;
 
 namespace Tk.GeoJson.Rfc7946.Features;
 
 /// <summary>
-/// Reporesents a collection of Feature GeoJSON objects.
+/// Reporesents a collection of spacially bound data.
 /// </summary>
 /// <typeparam name="TFeatureGeometry">The type used for each feature Geometry property. Can be nullable.</typeparam>
 /// <typeparam name="TFeatureProperties">The type used for each feature Properties property. Can be nullable.</typeparam>
@@ -17,20 +17,10 @@ public class FeatureCollection<TFeatureGeometry, TFeatureProperties> : GeoJsonOb
         : base(bbox)
     {
         Type featureGeometry = typeof(TFeatureGeometry);
-        bool isUnion = featureGeometry.IsAssignableTo(typeof(IUnion));
 
-        if (!featureGeometry.IsAssignableTo(typeof(GeometryGeoJsonObject)) && !isUnion)
+        if (!featureGeometry.IsAssignableTo(typeof(GeometryGeoJsonObject)) && !featureGeometry.IsAssignableTo(typeof(IUnion)))
         {
             throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
-        }
-
-        if (isUnion)
-        {
-            var typeClassifier = featureGeometry.GetCustomAttribute<JsonUnionAttribute>(false);
-            if (typeClassifier == null || typeClassifier.TypeClassifier != typeof(GeometryUnionTypesClassifierFactory))
-            {
-                throw new ArgumentException($"A geometry union must use the {nameof(GeometryUnionTypesClassifierFactory)} as a json union type classifier.");
-            }
         }
 
         Features = features;
@@ -45,4 +35,21 @@ public class FeatureCollection<TFeatureGeometry, TFeatureProperties> : GeoJsonOb
     [JsonPropertyName("features")]
     [JsonPropertyOrder(2)]
     public IList<Feature<TFeatureGeometry, TFeatureProperties>> Features { get; }
+}
+
+/// <inheritdoc/>
+/// <typeparam name="TFeatureProperties">The type representing "properties" for each feature.</typeparam>
+public class FeatureCollection<TFeatureProperties> : FeatureCollection<GeometryGeoJsonObject?, TFeatureProperties>
+{
+    public FeatureCollection(IList<Feature<GeometryGeoJsonObject?, TFeatureProperties>> features, BoundingBox? bbox = null) : base(features, bbox)
+    {
+    }
+}
+
+/// <inheritdoc/>
+public class FeatureCollection : FeatureCollection<GeometryGeoJsonObject?, JsonObject>
+{
+    public FeatureCollection(IList<Feature<GeometryGeoJsonObject?, JsonObject>> features, BoundingBox? bbox = null) : base(features, bbox)
+    {
+    }
 }

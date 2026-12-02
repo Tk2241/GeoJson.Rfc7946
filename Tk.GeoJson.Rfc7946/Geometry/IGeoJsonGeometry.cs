@@ -4,7 +4,7 @@ using Tk.GeoJson.Rfc7946.Converters;
 namespace Tk.GeoJson.Rfc7946.Geometry;
 
 /// <summary>
-/// An interface representing a geometry GeoJSON type.
+/// Represents a geometry type.
 /// </summary>
 /// <remarks>
 /// You should only implement this interface if you are defining a geometry union type. Implementing this interface to add custom GeoJSON geometry types is not supported in Rfc 7946
@@ -22,7 +22,7 @@ public interface IGeoJsonGeometry
 
 
 /// <summary>
-/// An abstract class representing the standard geometry GeoJSON types.
+/// A GeoJSON object representing points, curves, and surfaces in a coordinate space.
 /// </summary>
 [JsonConverter(typeof(GeometryGeoJsonObjectConverter))]
 public closed class GeometryGeoJsonObject : GeoJsonObject, IGeoJsonGeometry
