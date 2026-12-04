@@ -7,9 +7,27 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </summary>
 public class MultiPolygon : GeometryGeoJsonObject
 {
-    public MultiPolygon(IList<PolygonCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public MultiPolygon(IReadOnlyList<PolygonCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         Coordinates = coordinates;
+    }
+
+    [JsonConstructor]
+    public MultiPolygon(IList<IList<IList<Position>>> coordinates, BoundingBox? bbox = null) : base(bbox)
+    {
+        List<PolygonCoordinates> multiPolygon = [];
+        foreach (IList<IList<Position>> polygon in coordinates)
+        {
+            List<LinearRingCoordinates> polygonCoordinates = [];
+            foreach (IList<Position> linearRing in polygon)
+            {
+                polygonCoordinates.Add(new LinearRingCoordinates(linearRing));
+            }
+
+            multiPolygon.Add(new PolygonCoordinates(polygonCoordinates));
+        }
+
+        Coordinates = multiPolygon;
     }
 
     [JsonPropertyName("type")]
@@ -20,5 +38,5 @@ public class MultiPolygon : GeometryGeoJsonObject
     /// </summary>
     [JsonPropertyName("coordinates")]
     [JsonPropertyOrder(2)]
-    public IList<PolygonCoordinates> Coordinates { get; }
+    public IReadOnlyList<PolygonCoordinates> Coordinates { get; }
 }

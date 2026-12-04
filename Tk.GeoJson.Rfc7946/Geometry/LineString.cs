@@ -12,6 +12,12 @@ public class LineString : GeometryGeoJsonObject
         Coordinates = coordinates;
     }
 
+    [JsonConstructor]
+    public LineString(IList<Position> coordinates, BoundingBox? bbox = null) : base(bbox)
+    {
+        Coordinates = new LineStringCoordinates(coordinates);
+    }
+
     [JsonPropertyName("type")]
     public sealed override GeoJsonObjectTypes Type => GeoJsonObjectTypes.LineString;
 

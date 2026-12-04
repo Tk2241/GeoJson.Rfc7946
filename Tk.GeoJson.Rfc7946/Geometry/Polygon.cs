@@ -21,6 +21,18 @@ public class Polygon : GeometryGeoJsonObject
         Coordinates = coordinates;
     }
 
+    [JsonConstructor]
+    public Polygon(IList<IList<Position>> coordinates, BoundingBox? bbox = null) : base(bbox)
+    {
+        List<LinearRingCoordinates> polygon = [];
+        foreach (IList<Position> linearRing in coordinates)
+        {
+            polygon.Add(new LinearRingCoordinates(linearRing));
+        }
+
+        Coordinates = new PolygonCoordinates(polygon);
+    }
+
     [JsonPropertyName("type")]
     public sealed override GeoJsonObjectTypes Type => GeoJsonObjectTypes.Polygon;
 

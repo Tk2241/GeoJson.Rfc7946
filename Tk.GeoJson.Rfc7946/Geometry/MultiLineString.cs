@@ -7,9 +7,21 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </summary>
 public class MultiLineString : GeometryGeoJsonObject
 {
-    public MultiLineString(IList<LineStringCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public MultiLineString(IReadOnlyList<LineStringCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         Coordinates = coordinates;
+    }
+
+    [JsonConstructor]
+    public MultiLineString(IList<IList<Position>> coordinates, BoundingBox? bbox = null) : base(bbox)
+    {
+        List<LineStringCoordinates> positions = [];
+        foreach (IList<Position> lineString in coordinates)
+        {
+            positions.Add(new LineStringCoordinates(lineString));
+        }
+
+        Coordinates = positions;
     }
 
     [JsonPropertyName("type")]
@@ -20,5 +32,5 @@ public class MultiLineString : GeometryGeoJsonObject
     /// </summary>
     [JsonPropertyName("coordinates")]
     [JsonPropertyOrder(2)]
-    public IList<LineStringCoordinates> Coordinates { get; }
+    public IReadOnlyList<LineStringCoordinates> Coordinates { get; }
 }
