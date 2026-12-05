@@ -13,7 +13,7 @@ namespace Tk.GeoJson.Rfc7946;
 /// Attempting to serialize or deserialize a a custom <see cref="GeoJsonObject"/> type will result in <see cref="NotSupportedException"/> being thrown.
 /// <para> 
 /// Deserializing a Feature will create a <see cref="GeoJsonFeature{TGeometry, TProperties}"/>, where TGeometry is <see cref="IGeoJsonGeometry"/>? and TProperties is <see cref="System.Text.Json.Nodes.JsonObject"/>?. 
-/// Deserializing a FeatureCollection will create a <see cref="FeatureCollection{TGeometry, TFeatureProperties}"/>, where TGeometry is <see cref="IGeoJsonGeometry"/>? and TFeatureProperties is <see cref="System.Text.Json.Nodes.JsonObject"/>?.
+/// Deserializing a FeatureCollection will create a <see cref="GeoJsonFeatureCollection{TGeometry, TFeatureProperties}"/>, where TGeometry is <see cref="IGeoJsonGeometry"/>? and TFeatureProperties is <see cref="System.Text.Json.Nodes.JsonObject"/>?.
 /// </para>
 /// </remarks>
 [JsonConverter(typeof(GeoJsonConverter))]

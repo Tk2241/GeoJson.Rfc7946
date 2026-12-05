@@ -32,9 +32,9 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
         return geoJsonType switch
         {
             GeoJsonObjectTypes.Feature => document.RootElement
-                .Deserialize<Feature>(options),
+                .Deserialize<GeoJsonFeature>(options),
             GeoJsonObjectTypes.FeatureCollection => document.RootElement
-                .Deserialize<FeatureCollection>(options),
+                .Deserialize<GeoJsonFeatureCollection>(options),
             _ => (GeoJsonObject?)GeometryGeoJsonObjectFactory.Create(document, geoJsonType, options),
         };
     }
@@ -51,7 +51,7 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
                 break;
 
             case { Type: GeoJsonObjectTypes.FeatureCollection }:
-                Type featureCollection = CreateGenericType(typeof(FeatureCollection<,>), valueType);
+                Type featureCollection = CreateGenericType(typeof(GeoJsonFeatureCollection<,>), valueType);
                 JsonSerializer.Serialize(writer, value, featureCollection, options);
                 break;
 

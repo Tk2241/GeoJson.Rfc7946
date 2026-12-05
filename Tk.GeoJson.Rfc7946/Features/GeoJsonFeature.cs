@@ -61,9 +61,9 @@ public class GeoJsonFeature<TGeometry, TProperties> : GeoJsonObject
 }
 
 /// <inheritdoc/>
-public class Feature : GeoJsonFeature<GeometryGeoJsonObject?, JsonObject?>
+public class GeoJsonFeature : GeoJsonFeature<GeometryGeoJsonObject?, JsonObject?>
 {
-    public Feature(GeometryGeoJsonObject? geometry, JsonObject? properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) : base(geometry, properties, id, bbox)
+    public GeoJsonFeature(GeometryGeoJsonObject? geometry, JsonObject? properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) : base(geometry, properties, id, bbox)
     {
     }
 }
