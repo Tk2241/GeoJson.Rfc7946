@@ -25,7 +25,7 @@ public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFact
     {
         return context.Kind == JsonTypeClassifierKind.Union 
             && context.DeclaringType.IsAssignableTo(typeof(IGeoJsonGeometry))
-            && context.UnionCases.All(unionCase => unionCase.CaseType.IsSubclassOf(typeof(GeometryGeoJsonObject)));
+            && context.UnionCases.All(unionCase => unionCase.CaseType.IsSubclassOf(typeof(GeoJsonGeometryObject)));
     }
 
     public override JsonTypeClassifier CreateJsonClassifier(JsonTypeClassifierContext context, JsonSerializerOptions options)

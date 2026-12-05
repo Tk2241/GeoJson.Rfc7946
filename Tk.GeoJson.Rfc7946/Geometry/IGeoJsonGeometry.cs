@@ -22,9 +22,9 @@ public interface IGeoJsonGeometry
 /// A GeoJSON object representing points, curves, and surfaces in a coordinate space.
 /// </summary>
 [JsonConverter(typeof(GeometryGeoJsonConverter))]
-public closed class GeometryGeoJsonObject : GeoJsonObject, IGeoJsonGeometry
+public closed class GeoJsonGeometryObject : GeoJsonObject, IGeoJsonGeometry
 {
-    protected GeometryGeoJsonObject(BoundingBox? bbox) : base(bbox)
+    protected GeoJsonGeometryObject(BoundingBox? bbox) : base(bbox)
     {
         
     }

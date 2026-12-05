@@ -5,11 +5,11 @@ using Tk.GeoJson.Rfc7946.Geometry;
 namespace Tk.GeoJson.Rfc7946.Converters;
 
 /// <summary>
-/// A <see cref="JsonConverter"/> that is responsible for converting an <see cref="GeometryGeoJsonObject"/> to and from a JSON object that is representing a geometry GeoJSON type.
+/// A <see cref="JsonConverter"/> that is responsible for converting an <see cref="GeoJsonGeometryObject"/> to and from a JSON object that is representing a geometry GeoJSON type.
 /// </summary>
-public sealed class GeometryGeoJsonConverter : JsonConverter<GeometryGeoJsonObject>
+public sealed class GeometryGeoJsonConverter : JsonConverter<GeoJsonGeometryObject>
 {
-    public override GeometryGeoJsonObject? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override GeoJsonGeometryObject? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.StartObject)
         {
@@ -28,10 +28,10 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeometryGeoJsonObje
             throw new JsonException($"Invalid GeoJSON type: {unparsedType}");
         }
 
-        return (GeometryGeoJsonObject?)GeometryGeoJsonObjectFactory.Create(document, type, options);
+        return (GeoJsonGeometryObject?)GeometryGeoJsonObjectFactory.Create(document, type, options);
     }
 
-    public override void Write(Utf8JsonWriter writer, GeometryGeoJsonObject value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, GeoJsonGeometryObject value, JsonSerializerOptions options)
     {
         switch (value)
         {

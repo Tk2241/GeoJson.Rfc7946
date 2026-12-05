@@ -6,7 +6,7 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// <summary>
 /// A geometry GeoJSON type representing a collection of LineStrings.
 /// </summary>
-public class GeoJsonMultiLineString : GeometryGeoJsonObject
+public class GeoJsonMultiLineString : GeoJsonGeometryObject
 {
     public GeoJsonMultiLineString(IList<LineStringCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
     {

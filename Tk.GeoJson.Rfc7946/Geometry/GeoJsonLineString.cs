@@ -5,7 +5,7 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// <summary>
 /// A geometry GeoJSON type representing a sequence of positions.
 /// </summary>
-public class GeoJsonLineString : GeometryGeoJsonObject
+public class GeoJsonLineString : GeoJsonGeometryObject
 {
     public GeoJsonLineString(LineStringCoordinates coordinates, BoundingBox? bbox = null) : base(bbox)
     {

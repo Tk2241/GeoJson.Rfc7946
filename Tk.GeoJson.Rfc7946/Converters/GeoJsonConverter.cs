@@ -55,7 +55,7 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
                 JsonSerializer.Serialize(writer, value, featureCollection, options);
                 break;
 
-            case GeometryGeoJsonObject geometry:
+            case GeoJsonGeometryObject geometry:
                 GeometryGeoJsonConverter converter = new();
                 converter.Write(writer, geometry, options);
                 break;

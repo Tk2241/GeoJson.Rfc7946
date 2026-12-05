@@ -6,17 +6,17 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// <summary>
 /// A geometry GeoJSON type representing a collection of geometries.
 /// </summary>
-public class GeoJsonGeometryCollection : GeometryGeoJsonObject
+public class GeoJsonGeometryCollection : GeoJsonGeometryObject
 {
-    public GeoJsonGeometryCollection(IList<GeometryGeoJsonObject> geometries, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonGeometryCollection(IList<GeoJsonGeometryObject> geometries, BoundingBox? bbox = null) : base(bbox)
     {
-        if (geometries is ReadOnlyCollection<GeometryGeoJsonObject> readonlyGeometries)
+        if (geometries is ReadOnlyCollection<GeoJsonGeometryObject> readonlyGeometries)
         {
             Geometries = readonlyGeometries;
         }
         else
         {
-            Geometries = new ReadOnlyCollection<GeometryGeoJsonObject>(geometries);
+            Geometries = new ReadOnlyCollection<GeoJsonGeometryObject>(geometries);
         }
     }
 
@@ -28,5 +28,5 @@ public class GeoJsonGeometryCollection : GeometryGeoJsonObject
     /// </summary>
     [JsonPropertyName("geometries")]
     [JsonPropertyOrder(2)]
-    public IReadOnlyList<GeometryGeoJsonObject> Geometries { get; }
+    public IReadOnlyList<GeoJsonGeometryObject> Geometries { get; }
 }

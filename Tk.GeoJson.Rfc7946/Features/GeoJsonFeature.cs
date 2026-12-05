@@ -21,7 +21,7 @@ public class GeoJsonFeature<TGeometry, TProperties> : GeoJsonObject
     public GeoJsonFeature(TGeometry geometry, TProperties properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) 
         : base(bbox)
     {
-        if (geometry is not GeometryGeoJsonObject and not IUnion)
+        if (geometry is not GeoJsonGeometryObject and not IUnion)
         {
             throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
         }
@@ -61,9 +61,9 @@ public class GeoJsonFeature<TGeometry, TProperties> : GeoJsonObject
 }
 
 /// <inheritdoc/>
-public class GeoJsonFeature : GeoJsonFeature<GeometryGeoJsonObject?, JsonObject?>
+public class GeoJsonFeature : GeoJsonFeature<GeoJsonGeometryObject?, JsonObject?>
 {
-    public GeoJsonFeature(GeometryGeoJsonObject? geometry, JsonObject? properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) : base(geometry, properties, id, bbox)
+    public GeoJsonFeature(GeoJsonGeometryObject? geometry, JsonObject? properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) : base(geometry, properties, id, bbox)
     {
     }
 }

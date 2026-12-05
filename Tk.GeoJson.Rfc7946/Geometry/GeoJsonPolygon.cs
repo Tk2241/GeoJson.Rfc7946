@@ -14,7 +14,7 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </list>
 /// </remarks>
 /// 
-public class GeoJsonPolygon : GeometryGeoJsonObject
+public class GeoJsonPolygon : GeoJsonGeometryObject
 {
     public GeoJsonPolygon(PolygonCoordinates coordinates, BoundingBox? bbox = null) : base(bbox)
     {

@@ -21,7 +21,7 @@ public class GeoJsonFeatureCollection<TFeature, TFeatureGeometry, TFeatureProper
     {
         Type featureGeometry = typeof(TFeatureGeometry);
 
-        if (!featureGeometry.IsAssignableTo(typeof(GeometryGeoJsonObject)) && !featureGeometry.IsAssignableTo(typeof(IUnion)))
+        if (!featureGeometry.IsAssignableTo(typeof(GeoJsonGeometryObject)) && !featureGeometry.IsAssignableTo(typeof(IUnion)))
         {
             throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
         }
@@ -58,9 +58,9 @@ public class GeoJsonFeatureCollection<TFeatureGeometry, TFeatureProperties> : Ge
     }
 }
 /// <inheritdoc/>
-public class GeoJsonFeatureCollection : GeoJsonFeatureCollection<GeoJsonFeature<GeometryGeoJsonObject?, JsonObject?>, GeometryGeoJsonObject?, JsonObject?>
+public class GeoJsonFeatureCollection : GeoJsonFeatureCollection<GeoJsonFeature<GeoJsonGeometryObject?, JsonObject?>, GeoJsonGeometryObject?, JsonObject?>
 {
-    public GeoJsonFeatureCollection(IList<GeoJsonFeature<GeometryGeoJsonObject?, JsonObject?>> features, BoundingBox? bbox = null) : base(features, bbox)
+    public GeoJsonFeatureCollection(IList<GeoJsonFeature<GeoJsonGeometryObject?, JsonObject?>> features, BoundingBox? bbox = null) : base(features, bbox)
     {
     }
 }
