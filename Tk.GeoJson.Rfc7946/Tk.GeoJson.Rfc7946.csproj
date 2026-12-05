@@ -10,7 +10,7 @@
 
 	<PropertyGroup>
 		<PackageId>Tk.GeoJson.Rfc7946</PackageId>
-		<Version>1.0.1</Version>
+		<Version>1.0.0</Version>
 		<Authors>Tk2241</Authors>
 		<Description>A Library for modeling rfc 7946 GeoJSON types.</Description>
 		<RepositoryUrl>https://github.com/Tk2241/GeoJson.Rfc7946</RepositoryUrl>
