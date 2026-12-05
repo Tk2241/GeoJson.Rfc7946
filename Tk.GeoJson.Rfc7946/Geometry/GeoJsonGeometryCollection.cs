@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
 
 namespace Tk.GeoJson.Rfc7946.Geometry;
 
@@ -9,7 +10,14 @@ public class GeoJsonGeometryCollection : GeometryGeoJsonObject
 {
     public GeoJsonGeometryCollection(IList<GeometryGeoJsonObject> geometries, BoundingBox? bbox = null) : base(bbox)
     {
-        Geometries = geometries;
+        if (geometries is ReadOnlyCollection<GeometryGeoJsonObject> readonlyGeometries)
+        {
+            Geometries = readonlyGeometries;
+        }
+        else
+        {
+            Geometries = new ReadOnlyCollection<GeometryGeoJsonObject>(geometries);
+        }
     }
 
     [JsonPropertyName("type")]
@@ -20,5 +28,5 @@ public class GeoJsonGeometryCollection : GeometryGeoJsonObject
     /// </summary>
     [JsonPropertyName("geometries")]
     [JsonPropertyOrder(2)]
-    public IList<GeometryGeoJsonObject> Geometries { get; }
+    public IReadOnlyList<GeometryGeoJsonObject> Geometries { get; }
 }

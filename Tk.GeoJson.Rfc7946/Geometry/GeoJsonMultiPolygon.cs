@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
 
 namespace Tk.GeoJson.Rfc7946.Geometry;
 
@@ -7,9 +8,16 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </summary>
 public class GeoJsonMultiPolygon : GeometryGeoJsonObject
 {
-    public GeoJsonMultiPolygon(IReadOnlyList<PolygonCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonMultiPolygon(IList<PolygonCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
-        Coordinates = coordinates;
+        if (coordinates is ReadOnlyCollection<PolygonCoordinates> polygons)
+        {
+            Coordinates = polygons;
+        }
+        else
+        {
+            Coordinates = new ReadOnlyCollection<PolygonCoordinates>(coordinates);
+        }
     }
 
     [JsonConstructor]
@@ -27,7 +35,7 @@ public class GeoJsonMultiPolygon : GeometryGeoJsonObject
             multiPolygon.Add(new PolygonCoordinates(polygonCoordinates));
         }
 
-        Coordinates = multiPolygon;
+        Coordinates = new ReadOnlyCollection<PolygonCoordinates>(multiPolygon);
     }
 
     [JsonPropertyName("type")]

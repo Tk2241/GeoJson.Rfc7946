@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
 
 namespace Tk.GeoJson.Rfc7946.Geometry;
 
@@ -7,9 +8,16 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </summary>
 public class GeoJsonMultiPoint : GeometryGeoJsonObject
 {
-    public GeoJsonMultiPoint(IReadOnlyList<GeoJsonCoordinate> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonMultiPoint(IList<GeoJsonCoordinate> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
-        Coordinates = coordinates;
+        if (coordinates is ReadOnlyCollection<GeoJsonCoordinate> points)
+        {
+            Coordinates = points;
+        }
+        else
+        {
+            Coordinates = new ReadOnlyCollection<GeoJsonCoordinate>(coordinates);
+        }
     }
 
     [JsonPropertyName("type")]

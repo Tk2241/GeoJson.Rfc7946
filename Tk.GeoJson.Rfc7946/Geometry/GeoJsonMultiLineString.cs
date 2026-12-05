@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
 
 namespace Tk.GeoJson.Rfc7946.Geometry;
 
@@ -7,9 +8,16 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </summary>
 public class GeoJsonMultiLineString : GeometryGeoJsonObject
 {
-    public GeoJsonMultiLineString(IReadOnlyList<LineStringCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonMultiLineString(IList<LineStringCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
-        Coordinates = coordinates;
+        if (coordinates is ReadOnlyCollection<LineStringCoordinates> readonlyCoordinates)
+        {
+            Coordinates = readonlyCoordinates;
+        }
+        else
+        {
+            Coordinates = new ReadOnlyCollection<LineStringCoordinates>(coordinates);
+        }
     }
 
     [JsonConstructor]

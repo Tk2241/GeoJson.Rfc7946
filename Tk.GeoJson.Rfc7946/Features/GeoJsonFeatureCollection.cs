@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Collections.ObjectModel;
+using System.Runtime.CompilerServices;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Geometry;
@@ -25,7 +26,14 @@ public class GeoJsonFeatureCollection<TFeature, TFeatureGeometry, TFeatureProper
             throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
         }
 
-        Features = features;
+        if (features is ReadOnlyCollection<TFeature> readOnlyFeatures)
+        {
+            Features = readOnlyFeatures;
+        }
+        else
+        {
+            Features = new ReadOnlyCollection<TFeature>(features);
+        }
     }
 
     [JsonPropertyName("type")]
@@ -36,7 +44,7 @@ public class GeoJsonFeatureCollection<TFeature, TFeatureGeometry, TFeatureProper
     /// </summary>
     [JsonPropertyName("features")]
     [JsonPropertyOrder(2)]
-    public IList<TFeature> Features { get; }
+    public IReadOnlyList<TFeature> Features { get; }
 }
 
 /// <inheritdoc/>
