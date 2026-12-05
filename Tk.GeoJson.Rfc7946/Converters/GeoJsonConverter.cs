@@ -46,7 +46,7 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
         switch (value)
         {
             case { Type: GeoJsonObjectTypes.Feature }:
-                Type feature = CreateGenericType(typeof(Feature<,>), valueType);
+                Type feature = CreateGenericType(typeof(GeoJsonFeature<,>), valueType);
                 JsonSerializer.Serialize(writer, value, feature, options);
                 break;
 

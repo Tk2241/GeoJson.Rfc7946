@@ -15,10 +15,10 @@ public readonly union FeatureIdentifier(string, double);
 /// </summary>
 /// <typeparam name="TGeometry">The type representing the Geometry property. Can be nullable.</typeparam>
 /// <typeparam name="TProperties">The type representing the Properties property. Can be nullable.</typeparam>
-public class Feature<TGeometry, TProperties> : GeoJsonObject
+public class GeoJsonFeature<TGeometry, TProperties> : GeoJsonObject
     where TGeometry : IGeoJsonGeometry?
 {
-    public Feature(TGeometry geometry, TProperties properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) 
+    public GeoJsonFeature(TGeometry geometry, TProperties properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) 
         : base(bbox)
     {
         if (geometry is not GeometryGeoJsonObject and not IUnion)
@@ -61,7 +61,7 @@ public class Feature<TGeometry, TProperties> : GeoJsonObject
 }
 
 /// <inheritdoc/>
-public class Feature : Feature<GeometryGeoJsonObject?, JsonObject?>
+public class Feature : GeoJsonFeature<GeometryGeoJsonObject?, JsonObject?>
 {
     public Feature(GeometryGeoJsonObject? geometry, JsonObject? properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) : base(geometry, properties, id, bbox)
     {

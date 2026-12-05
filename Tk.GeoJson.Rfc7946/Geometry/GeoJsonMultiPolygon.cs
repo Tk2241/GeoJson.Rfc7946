@@ -5,21 +5,21 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// <summary>
 /// A geometry GeoJSON type representing a collection of polygons.
 /// </summary>
-public class MultiPolygon : GeometryGeoJsonObject
+public class GeoJsonMultiPolygon : GeometryGeoJsonObject
 {
-    public MultiPolygon(IReadOnlyList<PolygonCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonMultiPolygon(IReadOnlyList<PolygonCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         Coordinates = coordinates;
     }
 
     [JsonConstructor]
-    public MultiPolygon(IList<IList<IList<Position>>> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonMultiPolygon(IList<IList<IList<GeoJsonCoordinate>>> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         List<PolygonCoordinates> multiPolygon = [];
-        foreach (IList<IList<Position>> polygon in coordinates)
+        foreach (IList<IList<GeoJsonCoordinate>> polygon in coordinates)
         {
             List<LinearRingCoordinates> polygonCoordinates = [];
-            foreach (IList<Position> linearRing in polygon)
+            foreach (IList<GeoJsonCoordinate> linearRing in polygon)
             {
                 polygonCoordinates.Add(new LinearRingCoordinates(linearRing));
             }

@@ -5,9 +5,9 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// <summary>
 /// A geometry GeoJSON type representing a collection of geometries.
 /// </summary>
-public class GeometryCollection : GeometryGeoJsonObject
+public class GeoJsonGeometryCollection : GeometryGeoJsonObject
 {
-    public GeometryCollection(IList<GeometryGeoJsonObject> geometries, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonGeometryCollection(IList<GeometryGeoJsonObject> geometries, BoundingBox? bbox = null) : base(bbox)
     {
         Geometries = geometries;
     }

@@ -9,8 +9,8 @@ namespace Tk.GeoJson.Rfc7946;
 /// <param name="Longitude">The position's longitude. This will be the first element in a position array.</param>
 /// <param name="Latitude">The position's latitude. This will be the second element in a position array.</param>
 /// <param name="Altitude">An optional altitude. This will be the last element in a position array if used.</param>
-[JsonConverter(typeof(PositionJsonConverter))]
-public readonly record struct Position(
+[JsonConverter(typeof(GeoJsonCoordinateJsonConverter))]
+public readonly record struct GeoJsonCoordinate(
     double Longitude,
     double Latitude,
     double? Altitude = null)

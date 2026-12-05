@@ -12,13 +12,13 @@ public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFact
 {
     private static readonly IReadOnlyDictionary<GeoJsonObjectTypes, Type> _supportedGeometryTypes = new Dictionary<GeoJsonObjectTypes, Type>()
     {
-        [GeoJsonObjectTypes.Point] = typeof(Point),
-        [GeoJsonObjectTypes.MultiPoint] = typeof(MultiPoint),
-        [GeoJsonObjectTypes.LineString] = typeof(LineString),
-        [GeoJsonObjectTypes.MultiLineString] = typeof(MultiLineString),
-        [GeoJsonObjectTypes.Polygon] = typeof(Polygon),
-        [GeoJsonObjectTypes.MultiPolygon] = typeof(MultiPolygon),
-        [GeoJsonObjectTypes.GeometryCollection] = typeof(GeometryCollection)
+        [GeoJsonObjectTypes.Point] = typeof(GeoJsonPoint),
+        [GeoJsonObjectTypes.MultiPoint] = typeof(GeoJsonMultiPoint),
+        [GeoJsonObjectTypes.LineString] = typeof(GeoJsonLineString),
+        [GeoJsonObjectTypes.MultiLineString] = typeof(GeoJsonMultiLineString),
+        [GeoJsonObjectTypes.Polygon] = typeof(GeoJsonPolygon),
+        [GeoJsonObjectTypes.MultiPolygon] = typeof(GeoJsonMultiPolygon),
+        [GeoJsonObjectTypes.GeometryCollection] = typeof(GeoJsonGeometryCollection)
     };
 
     public override bool CanClassify(JsonTypeClassifierContext context)

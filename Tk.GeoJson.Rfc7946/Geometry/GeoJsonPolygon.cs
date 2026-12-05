@@ -14,18 +14,18 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </list>
 /// </remarks>
 /// 
-public class Polygon : GeometryGeoJsonObject
+public class GeoJsonPolygon : GeometryGeoJsonObject
 {
-    public Polygon(PolygonCoordinates coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonPolygon(PolygonCoordinates coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         Coordinates = coordinates;
     }
 
     [JsonConstructor]
-    public Polygon(IList<IList<Position>> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonPolygon(IList<IList<GeoJsonCoordinate>> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         List<LinearRingCoordinates> polygon = [];
-        foreach (IList<Position> linearRing in coordinates)
+        foreach (IList<GeoJsonCoordinate> linearRing in coordinates)
         {
             polygon.Add(new LinearRingCoordinates(linearRing));
         }

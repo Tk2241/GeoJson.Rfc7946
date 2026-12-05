@@ -2,11 +2,11 @@
 
 namespace Tk.GeoJson.Rfc7946;
 
-public class LineStringCoordinates : ICoordinatesCollection<Position>
+public class LineStringCoordinates : ICoordinatesCollection<GeoJsonCoordinate>
 {
-    private readonly IList<Position> _items;
+    private readonly IList<GeoJsonCoordinate> _items;
 
-    public LineStringCoordinates(IList<Position> items)
+    public LineStringCoordinates(IList<GeoJsonCoordinate> items)
     {
         if (items.Count < 2)
         {
@@ -17,12 +17,12 @@ public class LineStringCoordinates : ICoordinatesCollection<Position>
         _items = items;
     }
 
-    public Position this[int index] => _items[index];
+    public GeoJsonCoordinate this[int index] => _items[index];
     public int Count => _items.Count;
 
     public int Dimensions { get; }
 
-    public IEnumerator<Position> GetEnumerator()
+    public IEnumerator<GeoJsonCoordinate> GetEnumerator()
     {
         return _items.GetEnumerator();
     }

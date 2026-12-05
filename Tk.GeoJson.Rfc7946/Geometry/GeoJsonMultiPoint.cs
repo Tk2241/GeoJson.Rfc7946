@@ -5,9 +5,9 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// <summary>
 /// A geometry GeoJSON type representing a collection of positions.
 /// </summary>
-public class MultiPoint : GeometryGeoJsonObject
+public class GeoJsonMultiPoint : GeometryGeoJsonObject
 {
-    public MultiPoint(IReadOnlyList<Position> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonMultiPoint(IReadOnlyList<GeoJsonCoordinate> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         Coordinates = coordinates;
     }
@@ -20,5 +20,5 @@ public class MultiPoint : GeometryGeoJsonObject
     /// </summary>
     [JsonPropertyName("coordinates")]
     [JsonPropertyOrder(2)]
-    public IReadOnlyList<Position> Coordinates { get; }
+    public IReadOnlyList<GeoJsonCoordinate> Coordinates { get; }
 }

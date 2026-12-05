@@ -4,23 +4,23 @@ namespace Tk.GeoJson.Rfc7946.Tests;
 
 public class PositionSerializationTests
 {
-    public static IEnumerable<TheoryDataRow<Position, string>> SerializeTestData => [
-            new(new Position(86.925278, 27.988056), "[86.925278,27.988056]")
+    public static IEnumerable<TheoryDataRow<GeoJsonCoordinate, string>> SerializeTestData => [
+            new(new GeoJsonCoordinate(86.925278, 27.988056), "[86.925278,27.988056]")
             {
                 TestDisplayName = "Valid 2D position."
             },
-            new(new Position(86.925278, 27.988056, 8848.86), "[86.925278,27.988056,8848.86]")
+            new(new GeoJsonCoordinate(86.925278, 27.988056, 8848.86), "[86.925278,27.988056,8848.86]")
             {
                 TestDisplayName = "Valide 3D position."
             }
         ];
 
-    public static IEnumerable<TheoryDataRow<string, Position>> DeserializeTestData => [
-            new("[86.925278, 27.988056]", new Position(86.925278, 27.988056)) 
+    public static IEnumerable<TheoryDataRow<string, GeoJsonCoordinate>> DeserializeTestData => [
+            new("[86.925278, 27.988056]", new GeoJsonCoordinate(86.925278, 27.988056)) 
             {
                 TestDisplayName = "Valid 2D position."
             },
-            new("[86.925278, 27.988056, 8848.86]", new Position(86.925278, 27.988056, 8848.86))
+            new("[86.925278, 27.988056, 8848.86]", new GeoJsonCoordinate(86.925278, 27.988056, 8848.86))
             {
                 TestDisplayName = "Valid 3D position."
             }
@@ -28,7 +28,7 @@ public class PositionSerializationTests
 
     [Theory]
     [MemberData(nameof(SerializeTestData))]
-    public void Serialize_WithPosition_ReturnsJsonArrayString(Position pos, string expectedJson)
+    public void Serialize_WithPosition_ReturnsJsonArrayString(GeoJsonCoordinate pos, string expectedJson)
     {
         string resultJson = JsonSerializer.Serialize(pos);
         Assert.Equal(expectedJson, resultJson);
@@ -36,9 +36,9 @@ public class PositionSerializationTests
 
     [Theory]
     [MemberData(nameof(DeserializeTestData))]
-    public void Deserialize_WithPositionString_ReturnsPosition(string inputJson, Position expectedPos)
+    public void Deserialize_WithPositionString_ReturnsPosition(string inputJson, GeoJsonCoordinate expectedPos)
     {
-        var result = JsonSerializer.Deserialize<Position>(inputJson);
+        var result = JsonSerializer.Deserialize<GeoJsonCoordinate>(inputJson);
         Assert.Equivalent(expectedPos, result);
     }
 
@@ -54,7 +54,7 @@ public class PositionSerializationTests
 
         JsonException ex = Assert.Throws<JsonException>(() =>
         {
-            JsonSerializer.Deserialize<Position>(json);
+            JsonSerializer.Deserialize<GeoJsonCoordinate>(json);
         });
 
         Assert.Equal("Expected array for Position.", ex.Message);
@@ -67,7 +67,7 @@ public class PositionSerializationTests
     {
         JsonException ex = Assert.Throws<JsonException>(() =>
         {
-            JsonSerializer.Deserialize<Position>(json);
+            JsonSerializer.Deserialize<GeoJsonCoordinate>(json);
         });
 
         Assert.Equal("Expected at least two elements in Position array.", ex.Message);
@@ -79,7 +79,7 @@ public class PositionSerializationTests
         string json = @"[1, ""test string""]";
         JsonException ex = Assert.Throws<JsonException>(() =>
         {
-            JsonSerializer.Deserialize<Position>(json);
+            JsonSerializer.Deserialize<GeoJsonCoordinate>(json);
         });
 
         Assert.Equal("A value in position array is not a number.", ex.Message);

@@ -2,7 +2,7 @@
 
 public sealed class LinearRingCoordinates : LineStringCoordinates
 {
-    public LinearRingCoordinates(IList<Position> items) : base(items)
+    public LinearRingCoordinates(IList<GeoJsonCoordinate> items) : base(items)
     { 
         if (items.Count < 4 || items[0] != items[^1])
         {

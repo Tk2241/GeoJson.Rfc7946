@@ -11,11 +11,11 @@ namespace Tk.GeoJson.Rfc7946.Features;
 /// <typeparam name="TFeature">The type signature for the features.</typeparam>
 /// <typeparam name="TFeatureGeometry">The type used for each feature Geometry property. Can be nullable.</typeparam>
 /// <typeparam name="TFeatureProperties">The type used for each feature Properties property. Can be nullable.</typeparam>
-public class FeatureCollection<TFeature, TFeatureGeometry, TFeatureProperties> : GeoJsonObject
+public class GeoJsonFeatureCollection<TFeature, TFeatureGeometry, TFeatureProperties> : GeoJsonObject
     where TFeatureGeometry : IGeoJsonGeometry?
-    where TFeature: Feature<TFeatureGeometry, TFeatureProperties>
+    where TFeature: GeoJsonFeature<TFeatureGeometry, TFeatureProperties>
 {
-    public FeatureCollection(IList<TFeature> features, BoundingBox? bbox = null) 
+    public GeoJsonFeatureCollection(IList<TFeature> features, BoundingBox? bbox = null) 
         : base(bbox)
     {
         Type featureGeometry = typeof(TFeatureGeometry);
@@ -32,7 +32,7 @@ public class FeatureCollection<TFeature, TFeatureGeometry, TFeatureProperties> :
     public sealed override GeoJsonObjectTypes Type => GeoJsonObjectTypes.FeatureCollection;
 
     /// <summary>
-    /// Represents the "features" property in a feature collection. This will contain a list of <see cref="Feature{TGeometry, TFeatureProperties}"/> objects.
+    /// Represents the "features" property in a feature collection. This will contain a list of <see cref="GeoJsonFeature{TGeometry, TFeatureProperties}"/> objects.
     /// </summary>
     [JsonPropertyName("features")]
     [JsonPropertyOrder(2)]
@@ -42,17 +42,17 @@ public class FeatureCollection<TFeature, TFeatureGeometry, TFeatureProperties> :
 /// <inheritdoc/>
 /// <typeparam name="TFeatureGeometry">The type for a feature geometry.</typeparam>
 /// <typeparam name="TFeatureProperties">The type representing "properties" for each feature.</typeparam>
-public class FeatureCollection<TFeatureGeometry, TFeatureProperties> : FeatureCollection<Feature<TFeatureGeometry, TFeatureProperties>, TFeatureGeometry, TFeatureProperties>
+public class FeatureCollection<TFeatureGeometry, TFeatureProperties> : GeoJsonFeatureCollection<GeoJsonFeature<TFeatureGeometry, TFeatureProperties>, TFeatureGeometry, TFeatureProperties>
     where TFeatureGeometry : IGeoJsonGeometry?
 {
-    public FeatureCollection(IList<Feature<TFeatureGeometry, TFeatureProperties>> features, BoundingBox? bbox = null) : base(features, bbox)
+    public FeatureCollection(IList<GeoJsonFeature<TFeatureGeometry, TFeatureProperties>> features, BoundingBox? bbox = null) : base(features, bbox)
     {
     }
 }
 /// <inheritdoc/>
-public class FeatureCollection : FeatureCollection<Feature<GeometryGeoJsonObject?, JsonObject?>, GeometryGeoJsonObject?, JsonObject?>
+public class FeatureCollection : GeoJsonFeatureCollection<GeoJsonFeature<GeometryGeoJsonObject?, JsonObject?>, GeometryGeoJsonObject?, JsonObject?>
 {
-    public FeatureCollection(IList<Feature<GeometryGeoJsonObject?, JsonObject?>> features, BoundingBox? bbox = null) : base(features, bbox)
+    public FeatureCollection(IList<GeoJsonFeature<GeometryGeoJsonObject?, JsonObject?>> features, BoundingBox? bbox = null) : base(features, bbox)
     {
     }
 }

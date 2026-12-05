@@ -35,25 +35,25 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeometryGeoJsonObje
     {
         switch (value)
         {
-            case Point point:
+            case GeoJsonPoint point:
                 JsonSerializer.Serialize(writer, point, options);
                 break;
-            case MultiPoint multiPoint:
+            case GeoJsonMultiPoint multiPoint:
                 JsonSerializer.Serialize(writer, multiPoint, options);
                 break;
-            case LineString lineString:
+            case GeoJsonLineString lineString:
                 JsonSerializer.Serialize(writer, lineString, options);
                 break;
-            case MultiLineString multiLineString:
+            case GeoJsonMultiLineString multiLineString:
                 JsonSerializer.Serialize(writer, multiLineString, options);
                 break;
-            case Polygon polygon:
+            case GeoJsonPolygon polygon:
                 JsonSerializer.Serialize(writer, polygon, options);
                 break;
-            case MultiPolygon multiPolygon:
+            case GeoJsonMultiPolygon multiPolygon:
                 JsonSerializer.Serialize(writer, multiPolygon, options);
                 break;
-            case GeometryCollection geometryCollection:
+            case GeoJsonGeometryCollection geometryCollection:
                 JsonSerializer.Serialize(writer, geometryCollection, options);
                 break;
             default:
@@ -69,13 +69,13 @@ internal static class GeometryGeoJsonObjectFactory
         JsonElement root = document.RootElement;
         return type switch
         {
-            GeoJsonObjectTypes.Point => root.Deserialize<Point>(options),
-            GeoJsonObjectTypes.MultiPoint => root.Deserialize<MultiPoint>(options),
-            GeoJsonObjectTypes.LineString => root.Deserialize<LineString>(options),
-            GeoJsonObjectTypes.MultiLineString => root.Deserialize<MultiLineString>(options),
-            GeoJsonObjectTypes.Polygon => root.Deserialize<Polygon>(options),
-            GeoJsonObjectTypes.MultiPolygon => root.Deserialize<MultiPolygon>(options),
-            GeoJsonObjectTypes.GeometryCollection => root.Deserialize<GeometryCollection>(options),
+            GeoJsonObjectTypes.Point => root.Deserialize<GeoJsonPoint>(options),
+            GeoJsonObjectTypes.MultiPoint => root.Deserialize<GeoJsonMultiPoint>(options),
+            GeoJsonObjectTypes.LineString => root.Deserialize<GeoJsonLineString>(options),
+            GeoJsonObjectTypes.MultiLineString => root.Deserialize<GeoJsonMultiLineString>(options),
+            GeoJsonObjectTypes.Polygon => root.Deserialize<GeoJsonPolygon>(options),
+            GeoJsonObjectTypes.MultiPolygon => root.Deserialize<GeoJsonMultiPolygon>(options),
+            GeoJsonObjectTypes.GeometryCollection => root.Deserialize<GeoJsonGeometryCollection>(options),
             _ => throw new NotSupportedException("The proivded geojson type is not a valid geometry type.")
         };
     }

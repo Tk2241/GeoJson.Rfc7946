@@ -5,18 +5,18 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// <summary>
 /// A geometry GeoJSON type representing a collection of LineStrings.
 /// </summary>
-public class MultiLineString : GeometryGeoJsonObject
+public class GeoJsonMultiLineString : GeometryGeoJsonObject
 {
-    public MultiLineString(IReadOnlyList<LineStringCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonMultiLineString(IReadOnlyList<LineStringCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         Coordinates = coordinates;
     }
 
     [JsonConstructor]
-    public MultiLineString(IList<IList<Position>> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonMultiLineString(IList<IList<GeoJsonCoordinate>> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         List<LineStringCoordinates> positions = [];
-        foreach (IList<Position> lineString in coordinates)
+        foreach (IList<GeoJsonCoordinate> lineString in coordinates)
         {
             positions.Add(new LineStringCoordinates(lineString));
         }
