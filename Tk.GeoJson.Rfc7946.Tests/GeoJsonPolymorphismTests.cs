@@ -10,7 +10,7 @@ public class GeoJsonPolymorphismTests
     [Fact]
     public void GeoJsonObject_WithPoint_ReturnsJsonString()
     {
-        using JsonDocument expectedJsonDoc = JsonDocument.Parse("""
+        using JsonDocument expectedJson = JsonDocument.Parse("""
             {
                 "type": "Point",
                 "coordinates": [43.4567, 65.1234]
@@ -23,15 +23,15 @@ public class GeoJsonPolymorphismTests
         string? result = JsonSerializer.Serialize<GeoJsonObject>(point);
         TestContext.Current.TestOutputHelper?.WriteLine(result);
 
-        using JsonDocument resultDoc = JsonDocument.Parse(result);
+        using JsonDocument resultJson = JsonDocument.Parse(result);
 
-        Assert.True(JsonElement.DeepEquals(expectedJsonDoc.RootElement, resultDoc.RootElement));
+        Assert.True(JsonElement.DeepEquals(expectedJson.RootElement, resultJson.RootElement));
     }
 
     [Fact]
     public void GeoJsonObject_WithFeature_ReturnsJsonString()
     {
-        using JsonDocument expectedJsonDoc = JsonDocument.Parse("""
+        using JsonDocument expectedJsonD = JsonDocument.Parse("""
             {
                 "type": "Feature",
                 "geometry": {
@@ -66,15 +66,15 @@ public class GeoJsonPolymorphismTests
         string? result = JsonSerializer.Serialize<GeoJsonObject>(feature);
         TestContext.Current.TestOutputHelper?.WriteLine(result);
 
-        using JsonDocument resultJsonDoc = JsonDocument.Parse(result);
+        using JsonDocument resultJson = JsonDocument.Parse(result);
 
-        Assert.True(JsonElement.DeepEquals(expectedJsonDoc.RootElement, resultJsonDoc.RootElement));
+        Assert.True(JsonElement.DeepEquals(expectedJsonD.RootElement, resultJson.RootElement));
     }
 
     [Fact]
     public void GeoJsonObject_WithFeatureCollection_ReturnsJsonString()
     {
-        using JsonDocument expectedJsonDoc = JsonDocument.Parse("""
+        using JsonDocument expectedJson = JsonDocument.Parse("""
             {
                 "type": "FeatureCollection",
                 "features": [
@@ -151,9 +151,9 @@ public class GeoJsonPolymorphismTests
         string result = JsonSerializer.Serialize<GeoJsonObject>(featureCollection);
         TestContext.Current.TestOutputHelper?.WriteLine(result);
 
-        using JsonDocument resultJsonDoc = JsonDocument.Parse(result);
+        using JsonDocument resultJson = JsonDocument.Parse(result);
 
-        Assert.True(JsonElement.DeepEquals(expectedJsonDoc.RootElement, resultJsonDoc.RootElement));
+        Assert.True(JsonElement.DeepEquals(expectedJson.RootElement, resultJson.RootElement));
     }
 
     [Fact]
