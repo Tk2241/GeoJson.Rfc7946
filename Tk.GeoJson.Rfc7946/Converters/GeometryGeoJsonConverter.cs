@@ -28,7 +28,7 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeoJsonGeometryObje
             throw new JsonException($"Invalid GeoJSON type: {unparsedType}");
         }
 
-        return (GeoJsonGeometryObject?)GeometryGeoJsonObjectFactory.Create(document, type, options);
+        return GeometryGeoJsonObjectFactory.Create(document, type, options);
     }
 
     public override void Write(Utf8JsonWriter writer, GeoJsonGeometryObject value, JsonSerializerOptions options)
@@ -64,7 +64,7 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeoJsonGeometryObje
 
 internal static class GeometryGeoJsonObjectFactory
 {
-    public static IGeoJsonGeometry? Create(JsonDocument document, GeoJsonObjectTypes type, JsonSerializerOptions options)
+    public static GeoJsonGeometryObject? Create(JsonDocument document, GeoJsonObjectTypes type, JsonSerializerOptions options)
     {
         JsonElement root = document.RootElement;
         return type switch
