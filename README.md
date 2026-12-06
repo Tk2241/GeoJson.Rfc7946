@@ -57,5 +57,5 @@ You also need to register `GeometryUnionTypesClassifierFactory` either to `JsonS
 
 ### Extending GeoJSON types
 
-You can Inherit from each of the provided GeoJSON types if you prefer to add additional properties.
-You are responseible for implementing JSON polymorphism contracts if you need to use polymorphic serialization or deserialization.
+You can Inherit from each of the provided GeoJSON types if you need to add additional properties.
+You are responseible for implementing [JSON polymorphism contracts](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/polymorphism#configure-polymorphism-with-the-contract-model) if you need to use polymorphic serialization or deserialization.
