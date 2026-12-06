@@ -118,6 +118,7 @@ public class GeoJsonPolymorphismTests
                 ]
             }
             """);
+
         List<GeoJsonFeature<GeoJsonGeometryObject, TestProperties>> features = [];
 
         LinearRingCoordinates linearRing = new([
