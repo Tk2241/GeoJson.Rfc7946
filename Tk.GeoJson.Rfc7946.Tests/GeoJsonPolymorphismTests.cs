@@ -48,13 +48,11 @@ public class GeoJsonPolymorphismTests
             }
             """);
 
-        GeoJsonCoordinate[] coordinates =
-        [
+        LineStringCoordinates lineString = new([
             new GeoJsonCoordinate(0, 0, 0),
             new GeoJsonCoordinate(1, 0, 2)
-        ];
+        ]);
 
-        LineStringCoordinates lineString = new(coordinates);
         GeoJsonLineString lineStringGeo = new(lineString);
 
         TestProperties properties = new()
