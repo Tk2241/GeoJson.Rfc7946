@@ -8,10 +8,6 @@ namespace Tk.GeoJson.Rfc7946.Converters;
 /// </summary>
 public sealed class GeoJsonCoordinateJsonConverter : JsonConverter<GeoJsonCoordinate>
 {
-    private const int LatitudeIndex = 1;
-    private const int LongitudeIndex = 0;
-    private const int AltitudeIndex = 2;
-
     public override GeoJsonCoordinate Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.StartArray)
