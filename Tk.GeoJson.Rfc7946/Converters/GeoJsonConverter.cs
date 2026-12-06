@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Tk.GeoJson.Rfc7946.Features;
 using Tk.GeoJson.Rfc7946.Geometry;
 
@@ -42,37 +43,35 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
     public override void Write(Utf8JsonWriter writer, GeoJsonObject value, JsonSerializerOptions options)
     {
         Type valueType = value.GetType();
-
-        switch (value)
+        if (IsFeatureType(valueType) || value is GeoJsonGeometryObject)
         {
-            case { Type: GeoJsonObjectTypes.Feature }:
-                Type feature = CreateGenericType(typeof(GeoJsonFeature<,>), valueType);
-                JsonSerializer.Serialize(writer, value, feature, options);
-                break;
-
-            case { Type: GeoJsonObjectTypes.FeatureCollection }:
-                Type featureCollection = CreateGenericType(typeof(GeoJsonFeatureCollection<,>), valueType);
-                JsonSerializer.Serialize(writer, value, featureCollection, options);
-                break;
-
-            case GeoJsonGeometryObject geometry:
-                GeometryGeoJsonConverter converter = new();
-                converter.Write(writer, geometry, options);
-                break;
-
-            default:
-                throw new NotSupportedException($"The GeoJSON type '{valueType.Name}' is not supported for serialization.");
+            JsonTypeInfo info = options.GetTypeInfo(valueType);
+            JsonSerializer.Serialize(writer, value, info);
+        }
+        else
+        {
+            throw new NotSupportedException($"The GeoJSON type '{valueType.Name}' is not supported for serialization.");
         }
     }
 
-    private static Type CreateGenericType(Type generic, Type abstractType)
+    private static bool IsFeatureType(Type type)
     {
-        if (!abstractType.IsGenericType || abstractType.GetGenericTypeDefinition() != generic)
+        if (!type.IsGenericType)
         {
-            throw new InvalidOperationException($"Type {abstractType.Name} is not generic type.");
+            return false;
         }
 
-        Type[] args = abstractType.GetGenericArguments();
-        return generic.MakeGenericType(args);
+        
+        for (Type currentType = type; type.BaseType != null; currentType = currentType.BaseType!)
+        {
+            Type genericDefinition = currentType.GetGenericTypeDefinition();
+            if (genericDefinition == typeof(GeoJsonFeature<,>) 
+                || genericDefinition == typeof(GeoJsonFeatureCollection<,,>))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

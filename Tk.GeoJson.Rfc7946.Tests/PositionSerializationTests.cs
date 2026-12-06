@@ -84,4 +84,16 @@ public class PositionSerializationTests
 
         Assert.Equal("A value in position array is not a number.", ex.Message);
     }
+
+    [Fact]
+    public void Deserialize_WithInvalidJsonToken_ThrowsJsonException()
+    {
+        string json = @"{""test"": 2}";
+        JsonException ex = Assert.Throws<JsonException>(() =>
+        {
+            JsonSerializer.Deserialize<GeoJsonCoordinate>(json);
+        });
+
+        Assert.Equal("Expected array for Position.", ex.Message);
+    }
 }
