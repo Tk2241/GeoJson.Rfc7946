@@ -3,9 +3,9 @@ using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Features;
 using Tk.GeoJson.Rfc7946.Geometry;
 
-namespace Tk.GeoJson.Rfc7946.Tests;
+namespace Tk.GeoJson.Rfc7946.Tests.Polymorphism;
 
-public class GeoJsonPolymorphismTests
+public class GeoJsonPolymorphicSerializationTests
 {
     [Fact]
     public void GeoJsonObject_WithPoint_ReturnsJsonString()

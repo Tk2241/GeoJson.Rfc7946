@@ -28,5 +28,5 @@ public class GeoJsonMultiPoint : GeoJsonGeometryObject
     /// </summary>
     [JsonPropertyName("coordinates")]
     [JsonPropertyOrder(2)]
-    public IReadOnlyList<GeoJsonCoordinate> Coordinates { get; }
+    public IList<GeoJsonCoordinate> Coordinates { get; }
 }

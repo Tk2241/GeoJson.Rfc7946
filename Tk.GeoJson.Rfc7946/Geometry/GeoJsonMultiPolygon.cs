@@ -20,24 +20,6 @@ public class GeoJsonMultiPolygon : GeoJsonGeometryObject
         }
     }
 
-    [JsonConstructor]
-    public GeoJsonMultiPolygon(IList<IList<IList<GeoJsonCoordinate>>> coordinates, BoundingBox? bbox = null) : base(bbox)
-    {
-        List<PolygonCoordinates> multiPolygon = [];
-        foreach (IList<IList<GeoJsonCoordinate>> polygon in coordinates)
-        {
-            List<LinearRingCoordinates> polygonCoordinates = [];
-            foreach (IList<GeoJsonCoordinate> linearRing in polygon)
-            {
-                polygonCoordinates.Add(new LinearRingCoordinates(linearRing));
-            }
-
-            multiPolygon.Add(new PolygonCoordinates(polygonCoordinates));
-        }
-
-        Coordinates = new ReadOnlyCollection<PolygonCoordinates>(multiPolygon);
-    }
-
     [JsonPropertyName("type")]
     public sealed override GeoJsonObjectTypes Type => GeoJsonObjectTypes.MultiPolygon;
 
@@ -46,5 +28,5 @@ public class GeoJsonMultiPolygon : GeoJsonGeometryObject
     /// </summary>
     [JsonPropertyName("coordinates")]
     [JsonPropertyOrder(2)]
-    public IReadOnlyList<PolygonCoordinates> Coordinates { get; }
+    public IList<PolygonCoordinates> Coordinates { get; }
 }

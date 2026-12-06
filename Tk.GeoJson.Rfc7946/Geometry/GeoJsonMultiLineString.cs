@@ -20,18 +20,6 @@ public class GeoJsonMultiLineString : GeoJsonGeometryObject
         }
     }
 
-    [JsonConstructor]
-    public GeoJsonMultiLineString(IList<IList<GeoJsonCoordinate>> coordinates, BoundingBox? bbox = null) : base(bbox)
-    {
-        List<LineStringCoordinates> positions = [];
-        foreach (IList<GeoJsonCoordinate> lineString in coordinates)
-        {
-            positions.Add(new LineStringCoordinates(lineString));
-        }
-
-        Coordinates = positions;
-    }
-
     [JsonPropertyName("type")]
     public sealed override GeoJsonObjectTypes Type => GeoJsonObjectTypes.MultiLineString;
 
@@ -40,5 +28,5 @@ public class GeoJsonMultiLineString : GeoJsonGeometryObject
     /// </summary>
     [JsonPropertyName("coordinates")]
     [JsonPropertyOrder(2)]
-    public IReadOnlyList<LineStringCoordinates> Coordinates { get; }
+    public IList<LineStringCoordinates> Coordinates { get; }
 }
