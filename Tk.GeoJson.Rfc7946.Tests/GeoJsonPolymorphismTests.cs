@@ -20,18 +20,14 @@ public class GeoJsonPolymorphismTests
         GeoJsonCoordinate coord = new(43.4567, 65.1234);
         GeoJsonPoint point = new(coord);
 
-        string? result = JsonSerializer.Serialize<GeoJsonObject>(point);
-        TestContext.Current.TestOutputHelper?.WriteLine(result);
-
-        using JsonDocument resultJson = JsonDocument.Parse(result);
-
+        using JsonDocument resultJson = JsonSerializer.SerializeToDocument<GeoJsonObject>(point);
         Assert.True(JsonElement.DeepEquals(expectedJson.RootElement, resultJson.RootElement));
     }
 
     [Fact]
     public void GeoJsonObject_WithFeature_ReturnsJsonString()
     {
-        using JsonDocument expectedJsonD = JsonDocument.Parse("""
+        using JsonDocument expectedJson = JsonDocument.Parse("""
             {
                 "type": "Feature",
                 "geometry": {
@@ -63,12 +59,8 @@ public class GeoJsonPolymorphismTests
 
         GeoJsonFeature<GeoJsonLineString, TestProperties> feature = new(lineStringGeo, properties);
 
-        string? result = JsonSerializer.Serialize<GeoJsonObject>(feature);
-        TestContext.Current.TestOutputHelper?.WriteLine(result);
-
-        using JsonDocument resultJson = JsonDocument.Parse(result);
-
-        Assert.True(JsonElement.DeepEquals(expectedJsonD.RootElement, resultJson.RootElement));
+        using JsonDocument resultJson = JsonSerializer.SerializeToDocument<GeoJsonObject>(feature);
+        Assert.True(JsonElement.DeepEquals(expectedJson.RootElement, resultJson.RootElement));
     }
 
     [Fact]
@@ -148,11 +140,7 @@ public class GeoJsonPolymorphismTests
         features.Add(new(multipoint, multipointProperties, 13));
         GeoJsonFeatureCollection<GeoJsonGeometryObject, TestProperties> featureCollection = new(features);
 
-        string result = JsonSerializer.Serialize<GeoJsonObject>(featureCollection);
-        TestContext.Current.TestOutputHelper?.WriteLine(result);
-
-        using JsonDocument resultJson = JsonDocument.Parse(result);
-
+        using JsonDocument resultJson = JsonSerializer.SerializeToDocument<GeoJsonObject>(featureCollection);
         Assert.True(JsonElement.DeepEquals(expectedJson.RootElement, resultJson.RootElement));
     }
 
