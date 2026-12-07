@@ -43,7 +43,7 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
     public override void Write(Utf8JsonWriter writer, GeoJsonObject value, JsonSerializerOptions options)
     {
         Type valueType = value.GetType();
-        if (IsFeatureType(valueType) || value is GeoJsonGeometryObject)
+        if (value is GeoJsonGeometryObject || IsFeatureType(valueType))
         {
             JsonTypeInfo info = options.GetTypeInfo(valueType);
             JsonSerializer.Serialize(writer, value, info);
@@ -55,16 +55,10 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
     }
 
     private static bool IsFeatureType(Type type)
-    {
-        if (!type.IsGenericType)
+    {        
+        for (Type? current = type; current != null && current != typeof(GeoJsonObject); current = current.BaseType)
         {
-            return false;
-        }
-
-        
-        for (Type currentType = type; type.BaseType != null; currentType = currentType.BaseType!)
-        {
-            Type genericDefinition = currentType.GetGenericTypeDefinition();
+            Type genericDefinition = current!.IsGenericType ? current.GetGenericTypeDefinition() : current;
             if (genericDefinition == typeof(GeoJsonFeature<,>) 
                 || genericDefinition == typeof(GeoJsonFeatureCollection<,,>))
             {
