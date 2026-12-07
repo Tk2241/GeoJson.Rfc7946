@@ -35,18 +35,7 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeoJsonGeometryObje
 
     public override void Write(Utf8JsonWriter writer, GeoJsonGeometryObject value, JsonSerializerOptions options)
     {
-        JsonTypeInfo geometryTypeInfo = value switch
-        {
-            GeoJsonPoint => options.GetTypeInfo<GeoJsonPoint>(),
-            GeoJsonMultiPoint => options.GetTypeInfo<GeoJsonMultiPoint>(),
-            GeoJsonLineString => options.GetTypeInfo<GeoJsonLineString>(),
-            GeoJsonMultiLineString => options.GetTypeInfo<GeoJsonMultiLineString>(),
-            GeoJsonPolygon => options.GetTypeInfo<GeoJsonPolygon>(),
-            GeoJsonMultiPolygon => options.GetTypeInfo<GeoJsonMultiPolygon>(),
-            GeoJsonGeometryCollection => options.GetTypeInfo<GeoJsonGeometryCollection>(),
-            _ => throw new NotSupportedException($"The geometry type '{value.GetType().Name}' is not supported for serialization.")
-        };
-
+        JsonTypeInfo geometryTypeInfo = GeometryGeoJsonTypeInfoFactory.Create(value.Type, options);
         JsonSerializer.Serialize(writer, value, geometryTypeInfo);
     }
 }
