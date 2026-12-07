@@ -19,11 +19,11 @@ public class GeoJsonFeatureCollection<TFeature, TFeatureGeometry, TFeatureProper
     public GeoJsonFeatureCollection(IList<TFeature> features, BoundingBox? bbox = null) 
         : base(bbox)
     {
-        Type featureGeometry = typeof(TFeatureGeometry);
+        Type featureGeometry = Nullable.GetUnderlyingType(typeof(TFeatureGeometry)) ?? typeof(TFeatureGeometry);
 
         if (!featureGeometry.IsAssignableTo(typeof(GeoJsonGeometryObject)) && !featureGeometry.IsAssignableTo(typeof(IUnion)))
         {
-            throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
+            throw new ArgumentException($"Geometry should either be a standard GeoJSON geometry type or a union containing geometry types. Provided type: {featureGeometry.Name}");
         }
 
         if (features is ReadOnlyCollection<TFeature> readOnlyFeatures)
@@ -44,7 +44,7 @@ public class GeoJsonFeatureCollection<TFeature, TFeatureGeometry, TFeatureProper
     /// </summary>
     [JsonPropertyName("features")]
     [JsonPropertyOrder(2)]
-    public IReadOnlyList<TFeature> Features { get; }
+    public IList<TFeature> Features { get; }
 }
 
 /// <inheritdoc/>

@@ -58,6 +58,38 @@ public class GeoJsonPolymorphicDeserializationTests
     }
 
     [Fact]
+    public void GeoJsonObject_WithFeatureCollection_ReturnsGeoJsonFeatureCollection()
+    {
+        string json = """
+            {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "type": "Feature",
+                        "geometry": null,
+                        "properties": {
+                            "testProp": 1
+                        }
+                    },
+                    {
+                        "type": "Feature",
+                        "geometry": {
+                            "type": "Point",
+                            "coordinates": [21.345, 12.34323]
+                        },
+                        "properties": null
+                    }
+                ]
+            }
+            """;
+
+        GeoJsonObject? features = JsonSerializer.Deserialize<GeoJsonObject>(json);
+
+        Assert.NotNull(features);
+        Assert.IsType<GeoJsonFeatureCollection>(features);
+    }
+
+    [Fact]
     public void GeoJsonObject_WithInvalidType_ThrowsJsonException()
     {
         string json = """

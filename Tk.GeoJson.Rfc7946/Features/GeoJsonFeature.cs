@@ -21,9 +21,11 @@ public class GeoJsonFeature<TGeometry, TProperties> : GeoJsonObject
     public GeoJsonFeature(TGeometry geometry, TProperties properties, FeatureIdentifier? id = null, BoundingBox? bbox = null) 
         : base(bbox)
     {
-        if (geometry is not GeoJsonGeometryObject and not IUnion)
+        Type geometryType = Nullable.GetUnderlyingType(typeof(TGeometry)) ?? typeof(TGeometry);
+
+        if (!geometryType.IsAssignableTo(typeof(GeoJsonGeometryObject)) && !geometryType.IsAssignableTo(typeof(IUnion)))
         {
-            throw new ArgumentException("Geometry should either be a standard GeoJSON geometry type or a union containing geometry types.");
+            throw new ArgumentException($"Geometry should either be a standard GeoJSON geometry type or a union containing geometry types. Provided type: {geometryType.Name}.");
         }
 
         Id = id;
