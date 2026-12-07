@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Tk.GeoJson.Rfc7946.Converters;
 
@@ -10,7 +11,8 @@ public sealed class BoundingBoxJsonConverter : JsonConverter<BoundingBox>
 {
     public override BoundingBox Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
-        double[] bbox = JsonSerializer.Deserialize<double[]>(ref reader, options)
+        JsonTypeInfo<double[]> bboxTypeInfo = options.GetTypeInfo<double[]>();
+        double[] bbox = JsonSerializer.Deserialize(ref reader, bboxTypeInfo)
             ?? throw new JsonException("bbox returned null.");
 
         if (bbox.Length < 4)

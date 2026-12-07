@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Tk.GeoJson.Rfc7946.Converters;
 
@@ -15,7 +16,8 @@ public sealed class LineStringJsonConverter : JsonConverter<LineStringCoordinate
 
     public override LineStringCoordinates? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
-        GeoJsonCoordinate[] coordinates = JsonSerializer.Deserialize<GeoJsonCoordinate[]>(ref reader, options)
+        JsonTypeInfo<GeoJsonCoordinate[]> coordinatesTypeInfo = options.GetTypeInfo<GeoJsonCoordinate[]>();
+        GeoJsonCoordinate[] coordinates = JsonSerializer.Deserialize(ref reader, coordinatesTypeInfo)
             ?? throw new JsonException("Epected coordinate array, got null instead.");
 
         try

@@ -32,10 +32,8 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
 
         return geoJsonType switch
         {
-            GeoJsonObjectTypes.Feature => document.RootElement
-                .Deserialize<GeoJsonFeature>(options),
-            GeoJsonObjectTypes.FeatureCollection => document.RootElement
-                .Deserialize<GeoJsonFeatureCollection>(options),
+            GeoJsonObjectTypes.Feature => document.Deserialize(options.GetTypeInfo<GeoJsonFeature>()),
+            GeoJsonObjectTypes.FeatureCollection => document.Deserialize(options.GetTypeInfo<GeoJsonFeatureCollection>()),
             _ => GeometryGeoJsonObjectFactory.Create(document, geoJsonType, options),
         };
     }

@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Tk.GeoJson.Rfc7946.Converters;
 
@@ -10,7 +11,8 @@ public sealed class PolygonCoordinatesJsonConverter : JsonConverter<PolygonCoord
 {
     public override PolygonCoordinates? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
-        LinearRingCoordinates[] polygon = JsonSerializer.Deserialize<LinearRingCoordinates[]>(ref reader, options)
+        JsonTypeInfo<LinearRingCoordinates[]> polygonTypeInfo = options.GetTypeInfo<LinearRingCoordinates[]>();
+        LinearRingCoordinates[] polygon = JsonSerializer.Deserialize(ref reader, polygonTypeInfo)
             ?? throw new JsonException("Expected polygon array, got null instead.");
 
         return new PolygonCoordinates(polygon);

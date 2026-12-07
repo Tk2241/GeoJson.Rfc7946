@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Tk.GeoJson.Rfc7946.Geometry;
 
 namespace Tk.GeoJson.Rfc7946.Converters;
@@ -33,32 +34,19 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeoJsonGeometryObje
 
     public override void Write(Utf8JsonWriter writer, GeoJsonGeometryObject value, JsonSerializerOptions options)
     {
-        switch (value)
+        JsonTypeInfo geometryTypeInfo = value switch
         {
-            case GeoJsonPoint point:
-                JsonSerializer.Serialize(writer, point, options);
-                break;
-            case GeoJsonMultiPoint multiPoint:
-                JsonSerializer.Serialize(writer, multiPoint, options);
-                break;
-            case GeoJsonLineString lineString:
-                JsonSerializer.Serialize(writer, lineString, options);
-                break;
-            case GeoJsonMultiLineString multiLineString:
-                JsonSerializer.Serialize(writer, multiLineString, options);
-                break;
-            case GeoJsonPolygon polygon:
-                JsonSerializer.Serialize(writer, polygon, options);
-                break;
-            case GeoJsonMultiPolygon multiPolygon:
-                JsonSerializer.Serialize(writer, multiPolygon, options);
-                break;
-            case GeoJsonGeometryCollection geometryCollection:
-                JsonSerializer.Serialize(writer, geometryCollection, options);
-                break;
-            default:
-                throw new NotSupportedException($"The geometry type '{value.GetType().Name}' is not supported for serialization.");
-        }
+            GeoJsonPoint => options.GetTypeInfo<GeoJsonPoint>(),
+            GeoJsonMultiPoint => options.GetTypeInfo<GeoJsonMultiPoint>(),
+            GeoJsonLineString => options.GetTypeInfo<GeoJsonLineString>(),
+            GeoJsonMultiLineString => options.GetTypeInfo<GeoJsonMultiLineString>(),
+            GeoJsonPolygon => options.GetTypeInfo<GeoJsonPolygon>(),
+            GeoJsonMultiPolygon => options.GetTypeInfo<GeoJsonMultiPolygon>(),
+            GeoJsonGeometryCollection => options.GetTypeInfo<GeoJsonGeometryCollection>(),
+            _ => throw new NotSupportedException($"The geometry type '{value.GetType().Name}' is not supported for serialization.")
+        };
+
+        JsonSerializer.Serialize(writer, value, geometryTypeInfo);
     }
 }
 
@@ -66,17 +54,18 @@ internal static class GeometryGeoJsonObjectFactory
 {
     public static GeoJsonGeometryObject? Create(JsonDocument document, GeoJsonObjectTypes type, JsonSerializerOptions options)
     {
-        JsonElement root = document.RootElement;
-        return type switch
+        JsonTypeInfo geometryTypeInfo = type switch
         {
-            GeoJsonObjectTypes.Point => root.Deserialize<GeoJsonPoint>(options),
-            GeoJsonObjectTypes.MultiPoint => root.Deserialize<GeoJsonMultiPoint>(options),
-            GeoJsonObjectTypes.LineString => root.Deserialize<GeoJsonLineString>(options),
-            GeoJsonObjectTypes.MultiLineString => root.Deserialize<GeoJsonMultiLineString>(options),
-            GeoJsonObjectTypes.Polygon => root.Deserialize<GeoJsonPolygon>(options),
-            GeoJsonObjectTypes.MultiPolygon => root.Deserialize<GeoJsonMultiPolygon>(options),
-            GeoJsonObjectTypes.GeometryCollection => root.Deserialize<GeoJsonGeometryCollection>(options),
+            GeoJsonObjectTypes.Point => options.GetTypeInfo<GeoJsonPoint>(),
+            GeoJsonObjectTypes.MultiPoint => options.GetTypeInfo<GeoJsonMultiPoint>(),
+            GeoJsonObjectTypes.LineString => options.GetTypeInfo<GeoJsonLineString>(),
+            GeoJsonObjectTypes.MultiLineString => options.GetTypeInfo<GeoJsonMultiLineString>(),
+            GeoJsonObjectTypes.Polygon => options.GetTypeInfo<GeoJsonPolygon>(),
+            GeoJsonObjectTypes.MultiPolygon => options.GetTypeInfo<GeoJsonMultiPolygon>(),
+            GeoJsonObjectTypes.GeometryCollection => options.GetTypeInfo<GeoJsonGeometryCollection>(),
             _ => throw new NotSupportedException("The proivded geojson type is not a valid geometry type.")
         };
+
+        return document.Deserialize(geometryTypeInfo) as GeoJsonGeometryObject;
     }
 }
