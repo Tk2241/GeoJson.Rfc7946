@@ -30,12 +30,14 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
             throw new JsonException($"Invalid GeoJSON type: {unparsedType}");
         }
 
-        return geoJsonType switch
+        JsonTypeInfo geoJsonTypeInfo = geoJsonType switch
         {
-            GeoJsonObjectTypes.Feature => document.Deserialize(options.GetTypeInfo<GeoJsonFeature>()),
-            GeoJsonObjectTypes.FeatureCollection => document.Deserialize(options.GetTypeInfo<GeoJsonFeatureCollection>()),
-            _ => GeometryGeoJsonObjectFactory.Create(document, geoJsonType, options),
+            GeoJsonObjectTypes.Feature => options.GetTypeInfo<GeoJsonFeature>(),
+            GeoJsonObjectTypes.FeatureCollection => options.GetTypeInfo<GeoJsonFeatureCollection>(),
+            _ => GeometryGeoJsonTypeInfoFactory.Create(geoJsonType, options),
         };
+
+        return (GeoJsonObject?)document.Deserialize(geoJsonTypeInfo);
     }
 
     public override void Write(Utf8JsonWriter writer, GeoJsonObject value, JsonSerializerOptions options)

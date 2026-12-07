@@ -29,7 +29,8 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeoJsonGeometryObje
             throw new JsonException($"Invalid GeoJSON type: {unparsedType}");
         }
 
-        return GeometryGeoJsonObjectFactory.Create(document, type, options);
+        JsonTypeInfo geometryTypeInfo = GeometryGeoJsonTypeInfoFactory.Create(type, options);
+        return (GeoJsonGeometryObject?)document.Deserialize(geometryTypeInfo);
     }
 
     public override void Write(Utf8JsonWriter writer, GeoJsonGeometryObject value, JsonSerializerOptions options)
@@ -47,25 +48,5 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeoJsonGeometryObje
         };
 
         JsonSerializer.Serialize(writer, value, geometryTypeInfo);
-    }
-}
-
-internal static class GeometryGeoJsonObjectFactory
-{
-    public static GeoJsonGeometryObject? Create(JsonDocument document, GeoJsonObjectTypes type, JsonSerializerOptions options)
-    {
-        JsonTypeInfo geometryTypeInfo = type switch
-        {
-            GeoJsonObjectTypes.Point => options.GetTypeInfo<GeoJsonPoint>(),
-            GeoJsonObjectTypes.MultiPoint => options.GetTypeInfo<GeoJsonMultiPoint>(),
-            GeoJsonObjectTypes.LineString => options.GetTypeInfo<GeoJsonLineString>(),
-            GeoJsonObjectTypes.MultiLineString => options.GetTypeInfo<GeoJsonMultiLineString>(),
-            GeoJsonObjectTypes.Polygon => options.GetTypeInfo<GeoJsonPolygon>(),
-            GeoJsonObjectTypes.MultiPolygon => options.GetTypeInfo<GeoJsonMultiPolygon>(),
-            GeoJsonObjectTypes.GeometryCollection => options.GetTypeInfo<GeoJsonGeometryCollection>(),
-            _ => throw new NotSupportedException("The proivded geojson type is not a valid geometry type.")
-        };
-
-        return document.Deserialize(geometryTypeInfo) as GeoJsonGeometryObject;
     }
 }
