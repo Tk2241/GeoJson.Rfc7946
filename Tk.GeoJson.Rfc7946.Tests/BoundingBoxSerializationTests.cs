@@ -9,7 +9,7 @@ public class BoundingBoxSerializationTests
             new(new BoundingBox(1, 1, 2, 2, 0, 30), "[1,1,0,2,2,30]")
         ];
 
-    public static IEnumerable<TheoryDataRow<string, BoundingBox>> DeserializationTestData => [
+    public static TheoryData<string, BoundingBox> DeserializationTestData => [
             new("[1,1,2,2]", new BoundingBox(1,1, 2, 2)),
             new("[1,1,0,2,2,30]", new BoundingBox(1, 1, 2, 2, 0, 30))
         ];
