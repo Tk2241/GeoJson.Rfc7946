@@ -4,7 +4,7 @@ namespace Tk.GeoJson.Rfc7946.Tests;
 
 public class BoundingBoxSerializationTests
 {
-    public static IEnumerable<TheoryDataRow<BoundingBox, string>> SerializationTestData => [
+    public static TheoryData<BoundingBox, string> SerializationTestData => [
             new(new BoundingBox(1,1, 2, 2), "[1,1,2,2]"),
             new(new BoundingBox(1, 1, 2, 2, 0, 30), "[1,1,0,2,2,30]")
         ];

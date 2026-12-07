@@ -4,7 +4,7 @@ namespace Tk.GeoJson.Rfc7946.Tests;
 
 public class PositionSerializationTests
 {
-    public static IEnumerable<TheoryDataRow<GeoJsonCoordinate, string>> SerializeTestData => [
+    public static TheoryData<GeoJsonCoordinate, string> SerializeTestData => [
             new(new GeoJsonCoordinate(86.925278, 27.988056), "[86.925278,27.988056]")
             {
                 TestDisplayName = "Valid 2D position."
@@ -15,7 +15,7 @@ public class PositionSerializationTests
             }
         ];
 
-    public static IEnumerable<TheoryDataRow<string, GeoJsonCoordinate>> DeserializeTestData => [
+    public static TheoryData<string, GeoJsonCoordinate> DeserializeTestData => [
             new("[86.925278, 27.988056]", new GeoJsonCoordinate(86.925278, 27.988056)) 
             {
                 TestDisplayName = "Valid 2D position."
