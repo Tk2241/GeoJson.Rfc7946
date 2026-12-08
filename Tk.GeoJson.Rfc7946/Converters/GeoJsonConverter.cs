@@ -43,15 +43,13 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
     public override void Write(Utf8JsonWriter writer, GeoJsonObject value, JsonSerializerOptions options)
     {
         Type valueType = value.GetType();
-        if (value is GeoJsonGeometryObject || IsFeatureType(valueType))
-        {
-            JsonTypeInfo info = options.GetTypeInfo(valueType);
-            JsonSerializer.Serialize(writer, value, info);
-        }
-        else
+        if (value is not GeoJsonGeometryObject && !IsFeatureType(valueType))
         {
             throw new NotSupportedException($"The GeoJSON type '{valueType.Name}' is not supported for serialization.");
         }
+
+        JsonTypeInfo info = options.GetTypeInfo(valueType);
+        JsonSerializer.Serialize(writer, value, info);
     }
 
     private bool IsFeatureType(Type type)
