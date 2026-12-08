@@ -4,9 +4,9 @@ using Tk.GeoJson.Rfc7946.Geometry;
 
 namespace Tk.GeoJson.Rfc7946.Converters;
 
-internal static class GeometryGeoJsonTypeInfoFactory
+internal static class JsonSerializerOptionsExtensions
 {
-    public static JsonTypeInfo GetTypeInfo(GeoJsonObjectTypes type, JsonSerializerOptions options)
+    public static JsonTypeInfo GetTypeInfo(this JsonSerializerOptions options, GeoJsonObjectTypes type)
     {
         return type switch
         {

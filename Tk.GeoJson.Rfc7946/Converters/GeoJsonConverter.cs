@@ -34,7 +34,7 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
         {
             GeoJsonObjectTypes.Feature => options.GetTypeInfo<GeoJsonFeature>(),
             GeoJsonObjectTypes.FeatureCollection => options.GetTypeInfo<GeoJsonFeatureCollection>(),
-            _ => GeometryGeoJsonTypeInfoFactory.GetTypeInfo(geoJsonType, options),
+            _ => options.GetTypeInfo(geoJsonType),
         };
 
         return (GeoJsonObject?)document.Deserialize(geoJsonTypeInfo);
