@@ -19,6 +19,5 @@ internal static class JsonSerializerOptionsExtensions
             GeoJsonObjectTypes.GeometryCollection => options.GetTypeInfo<GeoJsonGeometryCollection>(),
             _ => throw new NotSupportedException("The proivded geojson type is not a valid geometry type.")
         };
-
     }
 }
