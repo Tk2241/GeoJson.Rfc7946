@@ -29,13 +29,13 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeoJsonGeometryObje
             throw new JsonException($"Invalid GeoJSON type: {unparsedType}");
         }
 
-        JsonTypeInfo geometryTypeInfo = GeometryGeoJsonTypeInfoFactory.Create(type, options);
+        JsonTypeInfo geometryTypeInfo = GeometryGeoJsonTypeInfoFactory.GetTypeInfo(type, options);
         return (GeoJsonGeometryObject?)document.Deserialize(geometryTypeInfo);
     }
 
     public override void Write(Utf8JsonWriter writer, GeoJsonGeometryObject value, JsonSerializerOptions options)
     {
-        JsonTypeInfo geometryTypeInfo = GeometryGeoJsonTypeInfoFactory.Create(value.Type, options);
+        JsonTypeInfo geometryTypeInfo = GeometryGeoJsonTypeInfoFactory.GetTypeInfo(value.Type, options);
         JsonSerializer.Serialize(writer, value, geometryTypeInfo);
     }
 }

@@ -6,7 +6,7 @@ namespace Tk.GeoJson.Rfc7946.Converters;
 
 internal static class GeometryGeoJsonTypeInfoFactory
 {
-    public static JsonTypeInfo Create(GeoJsonObjectTypes type, JsonSerializerOptions options)
+    public static JsonTypeInfo GetTypeInfo(GeoJsonObjectTypes type, JsonSerializerOptions options)
     {
         return type switch
         {
