@@ -35,7 +35,7 @@ public sealed class GeometryGeoJsonConverter : JsonConverter<GeoJsonGeometryObje
 
     public override void Write(Utf8JsonWriter writer, GeoJsonGeometryObject value, JsonSerializerOptions options)
     {
-        JsonTypeInfo geometryTypeInfo = options.GetTypeInfo(value.Type);
+        JsonTypeInfo geometryTypeInfo = options.GetTypeInfo(value.GetType());
         JsonSerializer.Serialize(writer, value, geometryTypeInfo);
     }
 }
