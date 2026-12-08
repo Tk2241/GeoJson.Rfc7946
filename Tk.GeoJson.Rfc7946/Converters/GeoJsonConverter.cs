@@ -58,9 +58,13 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
     {        
         for (Type? current = type; current != null && current != Type; current = current.BaseType)
         {
-            Type genericDefinition = current.IsGenericType ? current.GetGenericTypeDefinition() : current;
-            if (genericDefinition == typeof(GeoJsonFeature<,>) 
-                || genericDefinition == typeof(GeoJsonFeatureCollection<,,>))
+            if (!current.IsGenericType)
+            {
+                continue;
+            }
+
+            Type genericDefinition = current.GetGenericTypeDefinition();
+            if (genericDefinition == typeof(GeoJsonFeature<,>) || genericDefinition == typeof(GeoJsonFeatureCollection<,,>))
             {
                 return true;
             }
