@@ -18,7 +18,7 @@ public sealed class GeoJsonConverter : JsonConverter<GeoJsonObject>
             throw new JsonException("Expected a JSON object for GeoJSON.");
         }
 
-        using var document = JsonDocument.ParseValue(ref reader);
+        using JsonDocument document = JsonDocument.ParseValue(ref reader);
         if (!document.RootElement.TryGetProperty("type", out JsonElement typeProperty))
         {
             throw new JsonException("Missing 'type' property in GeoJSON object.");
