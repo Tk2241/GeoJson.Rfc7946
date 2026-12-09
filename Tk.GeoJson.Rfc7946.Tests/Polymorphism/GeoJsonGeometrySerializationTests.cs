@@ -208,9 +208,9 @@ public class GeoJsonGeometrySerializationTests
             new PolygonCoordinates([
                 new LinearRingCoordinates([
                     new GeoJsonCoordinate(0, 0),
-                    new GeoJsonCoordinate(0, 1),
-                    new GeoJsonCoordinate(1, 1),
                     new GeoJsonCoordinate(1, 0),
+                    new GeoJsonCoordinate(1, 1),
+                    new GeoJsonCoordinate(0, 1),
                     new GeoJsonCoordinate(0, 0)
                 ])
             ])

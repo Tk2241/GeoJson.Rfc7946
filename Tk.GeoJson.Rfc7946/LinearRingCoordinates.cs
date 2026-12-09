@@ -3,7 +3,7 @@ using Tk.GeoJson.Rfc7946.Converters;
 
 namespace Tk.GeoJson.Rfc7946;
 
-[JsonConverter(typeof(LineStringJsonConverter))]
+[JsonConverter(typeof(LinearRingCoordinatesJsonConverter))]
 public sealed class LinearRingCoordinates : LineStringCoordinates
 {
     public LinearRingCoordinates(IList<GeoJsonCoordinate> items) : base(items)
