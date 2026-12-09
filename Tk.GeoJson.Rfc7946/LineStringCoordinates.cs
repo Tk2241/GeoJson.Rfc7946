@@ -16,8 +16,19 @@ public class LineStringCoordinates : ICoordinatesCollection<GeoJsonCoordinate>
             throw new ArgumentException("A valid LineString must conatin at least 2 positions.");
         }
 
-        Dimensions = items.Count == 0 ? 0 : items[0].Dimensions;
         _items = items;
+        foreach (GeoJsonCoordinate coord in items)
+        {
+            if (Dimensions == 0)
+            {
+                Dimensions = coord.Dimensions;
+            }
+            else if (Dimensions != coord.Dimensions)
+            {
+                Dimensions = 0;
+                break;
+            }
+        }
     }
 
     public GeoJsonCoordinate this[int index] => _items[index];

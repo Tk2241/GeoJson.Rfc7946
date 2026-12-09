@@ -5,17 +5,43 @@ using Tk.GeoJson.Rfc7946.Converters;
 namespace Tk.GeoJson.Rfc7946;
 
 [JsonConverter(typeof(PolygonCoordinatesJsonConverter))]
-public sealed class PolygonCoordinates(IList<LinearRingCoordinates> items) 
-    :  ICoordinatesCollection<LinearRingCoordinates>
+public sealed class PolygonCoordinates : ICoordinatesCollection<LinearRingCoordinates>
 {
-    private readonly IList<LinearRingCoordinates> _items = items;
+    private readonly IList<LinearRingCoordinates> _items;
+
+    public PolygonCoordinates(IList<LinearRingCoordinates> items)
+    {
+        _items = items;
+
+        if (items.Count == 0)
+        {
+            Dimensions = 0;
+        }
+        else
+        {
+            foreach (LinearRingCoordinates linearRing in items)
+            {
+                if (Dimensions == 0)
+                {
+                    Dimensions = linearRing.Dimensions;
+                }
+                else if (linearRing.Dimensions != Dimensions)
+                {
+                    Dimensions = 0;
+                    break;
+                }
+            }
+        }
+    }
 
     public LinearRingCoordinates this[int index] => _items[index];
     public int Count => _items.Count;
 
-    public int Dimensions { get; } = items.Count == 0 ? 0 : items[0].Dimensions;
+
     public LinearRingCoordinates ExteriorRing => _items[0];
     public InteriorRingsCollection Holes => new(_items);
+
+    public int Dimensions { get; }
 
     public IEnumerator<LinearRingCoordinates> GetEnumerator()
     {
