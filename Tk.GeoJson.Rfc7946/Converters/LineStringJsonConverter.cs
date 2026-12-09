@@ -17,7 +17,7 @@ public sealed class LineStringJsonConverter : JsonConverter<LineStringCoordinate
 
         try
         {
-            if (typeToConvert == typeof(LinearRingCoordinates))
+            if (coordinates[0] == coordinates[^1] && coordinates.Length >= 4)
             {
                 return new LinearRingCoordinates(coordinates);
             }
