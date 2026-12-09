@@ -103,12 +103,12 @@ public class GeoJsonGeometrySerializationTests
                 new GeoJsonCoordinate(0, 0),
                 new GeoJsonCoordinate(0, 1),
                 new GeoJsonCoordinate(0, 2),
-                ]),
+            ]),
             new LineStringCoordinates([
                 new GeoJsonCoordinate(1, 1),
                 new GeoJsonCoordinate(2, 2),
                 new GeoJsonCoordinate(3, 3)
-                ]),
+            ]),
         ];
 
         GeoJsonGeometryObject multiLineString = new GeoJsonMultiLineString(coords);
