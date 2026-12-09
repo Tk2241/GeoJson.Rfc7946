@@ -23,13 +23,17 @@ public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFact
 
     public override bool CanClassify(JsonTypeClassifierContext context)
     {
-        return context.Kind == JsonTypeClassifierKind.Union 
-            && context.DeclaringType.IsAssignableTo(typeof(IGeoJsonGeometry))
-            && context.UnionCases.All(unionCase => unionCase.CaseType.IsSubclassOf(typeof(GeoJsonGeometryObject)));
+        return context.Kind == JsonTypeClassifierKind.Union
+            && context.DeclaringType.IsAssignableTo(typeof(IGeoJsonGeometry));
     }
 
     public override JsonTypeClassifier CreateJsonClassifier(JsonTypeClassifierContext context, JsonSerializerOptions options)
     {
+        if (context.UnionCases.Any(type => !type.CaseType.IsSubclassOf(typeof(GeoJsonGeometryObject))))
+        {
+            throw new NotSupportedException($"All union cases in a geometry union must be a type that derives from {nameof(GeoJsonGeometryObject)}.");
+        }
+
         IReadOnlyDictionary<GeoJsonObjectTypes, Type> allowedGeometryTypes = _supportedGeometryTypes
             .Where(kvp => context.UnionCases.Any(unionCase => unionCase.CaseType == kvp.Value))
             .ToDictionary();
