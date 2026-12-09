@@ -9,11 +9,6 @@ namespace Tk.GeoJson.Rfc7946.Converters;
 /// </summary>
 public sealed class LineStringJsonConverter : JsonConverter<LineStringCoordinates>
 {
-    public override bool CanConvert(Type typeToConvert)
-    {
-        return base.CanConvert(typeToConvert) || typeToConvert == typeof(LinearRingCoordinates);
-    }
-
     public override LineStringCoordinates? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         JsonTypeInfo<GeoJsonCoordinate[]> coordinatesTypeInfo = options.GetTypeInfo<GeoJsonCoordinate[]>();
