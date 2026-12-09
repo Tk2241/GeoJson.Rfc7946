@@ -10,7 +10,7 @@ public class GeometryUnionTypesTests
     public GeometryUnionTypesTests()
     {
         _options = new JsonSerializerOptions();
-        _options.TypeClassifiers.Add(new GeometryUnionTypesClassifierFactory());
+        _options.TypeClassifiers.Add(new GeometryUnionTypeClassifierFactory());
     }
 
     [Fact]

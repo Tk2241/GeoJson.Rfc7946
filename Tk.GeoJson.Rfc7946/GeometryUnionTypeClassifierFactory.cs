@@ -8,7 +8,7 @@ namespace Tk.GeoJson.Rfc7946;
 /// A <see cref="JsonTypeClassifierFactory"/> that adds support for using union types as <see cref="IGeoJsonGeometry"/>.
 /// You can use this to control what geometries are allowed when serializing or deserializing.
 /// </summary>
-public sealed class GeometryUnionTypesClassifierFactory : JsonTypeClassifierFactory
+public sealed class GeometryUnionTypeClassifierFactory : JsonTypeClassifierFactory
 {
     private static readonly IReadOnlyDictionary<GeoJsonObjectTypes, Type> _supportedGeometryTypes = new Dictionary<GeoJsonObjectTypes, Type>()
     {
