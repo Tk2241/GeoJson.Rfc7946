@@ -28,11 +28,14 @@ public class GeometryUnionTypesTests
     [Fact]
     public void Unions_WithInvalidCase_ThrowsException()
     {
-        Assert.Throws<NotSupportedException>(() =>
+        string expectedMessage = $"All union cases in a geometry union must be a type that derives from {nameof(GeoJsonGeometryObject)}.";
+        NotSupportedException ex = Assert.Throws<NotSupportedException>(() =>
         {
             InvalidUnionCase value = new GeoJsonPoint(new GeoJsonCoordinate(1, 1));
             JsonSerializer.Serialize(value, _options);
         });
+
+        Assert.Equal(expectedMessage, ex.Message);
     }
 }
 
