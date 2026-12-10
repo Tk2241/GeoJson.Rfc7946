@@ -10,7 +10,7 @@ namespace Tk.GeoJson.Rfc7946;
 /// </summary>
 public sealed class GeometryUnionTypeClassifierFactory : JsonTypeClassifierFactory
 {
-    private static readonly IReadOnlyDictionary<GeoJsonObjectTypes, Type> _supportedGeometryTypes = new Dictionary<GeoJsonObjectTypes, Type>()
+    private static readonly Dictionary<GeoJsonObjectTypes, Type> _supportedGeometryTypes = new()
     {
         [GeoJsonObjectTypes.Point] = typeof(GeoJsonPoint),
         [GeoJsonObjectTypes.MultiPoint] = typeof(GeoJsonMultiPoint),
