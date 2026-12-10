@@ -28,5 +28,5 @@ public class GeoJsonGeometryCollection : GeoJsonGeometryObject
     /// </summary>
     [JsonPropertyName("geometries")]
     [JsonPropertyOrder(2)]
-    public IReadOnlyList<GeoJsonGeometryObject> Geometries { get; }
+    public IList<GeoJsonGeometryObject> Geometries { get; }
 }
