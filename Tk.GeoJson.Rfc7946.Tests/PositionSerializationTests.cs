@@ -5,23 +5,23 @@ namespace Tk.GeoJson.Rfc7946.Tests;
 
 public class PositionSerializationTests
 {
-    public static TheoryData<GeoJsonCoordinate, string> SerializeTestData => [
-            new(new GeoJsonCoordinate(86.925278, 27.988056), "[86.925278,27.988056]")
+    public static TheoryData<GeoJsonCoordinates, string> SerializeTestData => [
+            new(new GeoJsonCoordinates(86.925278, 27.988056), "[86.925278,27.988056]")
             {
                 TestDisplayName = "Valid 2D position."
             },
-            new(new GeoJsonCoordinate(86.925278, 27.988056, 8848.86), "[86.925278,27.988056,8848.86]")
+            new(new GeoJsonCoordinates(86.925278, 27.988056, 8848.86), "[86.925278,27.988056,8848.86]")
             {
                 TestDisplayName = "Valide 3D position."
             }
         ];
 
-    public static TheoryData<string, GeoJsonCoordinate> DeserializeTestData => [
-            new("[86.925278, 27.988056]", new GeoJsonCoordinate(86.925278, 27.988056)) 
+    public static TheoryData<string, GeoJsonCoordinates> DeserializeTestData => [
+            new("[86.925278, 27.988056]", new GeoJsonCoordinates(86.925278, 27.988056)) 
             {
                 TestDisplayName = "Valid 2D position."
             },
-            new("[86.925278, 27.988056, 8848.86]", new GeoJsonCoordinate(86.925278, 27.988056, 8848.86))
+            new("[86.925278, 27.988056, 8848.86]", new GeoJsonCoordinates(86.925278, 27.988056, 8848.86))
             {
                 TestDisplayName = "Valid 3D position."
             }
@@ -29,7 +29,7 @@ public class PositionSerializationTests
 
     [Theory]
     [MemberData(nameof(SerializeTestData))]
-    public void Serialize_WithPosition_ReturnsJsonArrayString(GeoJsonCoordinate pos, string expectedJson)
+    public void Serialize_WithPosition_ReturnsJsonArrayString(GeoJsonCoordinates pos, string expectedJson)
     {
         string resultJson = JsonSerializer.Serialize(pos);
         Assert.Equal(expectedJson, resultJson);
@@ -37,9 +37,9 @@ public class PositionSerializationTests
 
     [Theory]
     [MemberData(nameof(DeserializeTestData))]
-    public void Deserialize_WithPositionString_ReturnsPosition(string inputJson, GeoJsonCoordinate expectedPos)
+    public void Deserialize_WithPositionString_ReturnsPosition(string inputJson, GeoJsonCoordinates expectedPos)
     {
-        var result = JsonSerializer.Deserialize<GeoJsonCoordinate>(inputJson);
+        var result = JsonSerializer.Deserialize<GeoJsonCoordinates>(inputJson);
         Assert.Equivalent(expectedPos, result);
     }
 
@@ -55,7 +55,7 @@ public class PositionSerializationTests
 
         JsonException ex = Assert.Throws<JsonException>(() =>
         {
-            JsonSerializer.Deserialize<GeoJsonCoordinate>(json);
+            JsonSerializer.Deserialize<GeoJsonCoordinates>(json);
         });
 
         Assert.Equal("Expected array for Position.", ex.Message);
@@ -68,7 +68,7 @@ public class PositionSerializationTests
     {
         JsonException ex = Assert.Throws<JsonException>(() =>
         {
-            JsonSerializer.Deserialize<GeoJsonCoordinate>(json);
+            JsonSerializer.Deserialize<GeoJsonCoordinates>(json);
         });
 
         Assert.Equal("Expected at least two elements in Position array.", ex.Message);
@@ -80,7 +80,7 @@ public class PositionSerializationTests
         string json = @"[1, ""test string""]";
         JsonException ex = Assert.Throws<JsonException>(() =>
         {
-            JsonSerializer.Deserialize<GeoJsonCoordinate>(json);
+            JsonSerializer.Deserialize<GeoJsonCoordinates>(json);
         });
 
         Assert.Equal("A value in position array is not a number.", ex.Message);
@@ -92,7 +92,7 @@ public class PositionSerializationTests
         string json = @"{""test"": 2}";
         JsonException ex = Assert.Throws<JsonException>(() =>
         {
-            JsonSerializer.Deserialize<GeoJsonCoordinate>(json);
+            JsonSerializer.Deserialize<GeoJsonCoordinates>(json);
         });
 
         Assert.Equal("Expected array for Position.", ex.Message);

@@ -8,15 +8,15 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </summary>
 public class GeoJsonMultiPoint : GeoJsonGeometryObject
 {
-    public GeoJsonMultiPoint(IList<GeoJsonCoordinate> coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonMultiPoint(IList<GeoJsonCoordinates> coordinates, BoundingBox? bbox = null) : base(bbox)
     {
-        if (coordinates is ReadOnlyCollection<GeoJsonCoordinate> points)
+        if (coordinates is ReadOnlyCollection<GeoJsonCoordinates> points)
         {
             Coordinates = points;
         }
         else
         {
-            Coordinates = new ReadOnlyCollection<GeoJsonCoordinate>(coordinates);
+            Coordinates = new ReadOnlyCollection<GeoJsonCoordinates>(coordinates);
         }
     }
 
@@ -28,5 +28,5 @@ public class GeoJsonMultiPoint : GeoJsonGeometryObject
     /// </summary>
     [JsonPropertyName("coordinates")]
     [JsonPropertyOrder(2)]
-    public IList<GeoJsonCoordinate> Coordinates { get; }
+    public IList<GeoJsonCoordinates> Coordinates { get; }
 }

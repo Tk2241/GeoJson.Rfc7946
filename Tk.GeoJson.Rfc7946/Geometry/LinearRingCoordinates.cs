@@ -6,7 +6,7 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 [JsonConverter(typeof(LinearRingCoordinatesJsonConverter))]
 public sealed class LinearRingCoordinates : LineStringCoordinates
 {
-    public LinearRingCoordinates(IList<GeoJsonCoordinate> items) : base(items)
+    public LinearRingCoordinates(IList<GeoJsonCoordinates> items) : base(items)
     { 
         if (items.Count < 4 || items[0] != items[^1])
         {

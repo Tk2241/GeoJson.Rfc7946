@@ -18,7 +18,7 @@ public class GeometryUnionTypesTests
     {
         Exception? ex = Record.Exception(() =>
         {
-            ValidUnion value = new GeoJsonPoint(new GeoJsonCoordinate(0, 0));
+            ValidUnion value = new GeoJsonPoint(new GeoJsonCoordinates(0, 0));
             JsonSerializer.Serialize(value, _options);
         });
 
@@ -31,7 +31,7 @@ public class GeometryUnionTypesTests
         string expectedMessage = $"All union cases in a geometry union must be a type that derives from {nameof(GeoJsonGeometryObject)}.";
         NotSupportedException ex = Assert.Throws<NotSupportedException>(() =>
         {
-            InvalidUnionCase value = new GeoJsonPoint(new GeoJsonCoordinate(1, 1));
+            InvalidUnionCase value = new GeoJsonPoint(new GeoJsonCoordinates(1, 1));
             JsonSerializer.Serialize(value, _options);
         });
 

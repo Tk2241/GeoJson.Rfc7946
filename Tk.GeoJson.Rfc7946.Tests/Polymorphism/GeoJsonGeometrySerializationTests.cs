@@ -15,7 +15,7 @@ public class GeoJsonGeometrySerializationTests
             }
             """);
 
-        GeoJsonCoordinate coord = new(12.2345, 123.312);
+        GeoJsonCoordinates coord = new(12.2345, 123.312);
         GeoJsonGeometryObject point = new GeoJsonPoint(coord);
 
         using JsonDocument resultJson = JsonSerializer.SerializeToDocument(point);
@@ -37,11 +37,11 @@ public class GeoJsonGeometrySerializationTests
             }
             """);
 
-        GeoJsonCoordinate[] coords =
+        GeoJsonCoordinates[] coords =
         [
-            new GeoJsonCoordinate(1, 1),
-            new GeoJsonCoordinate(43, 23),
-            new GeoJsonCoordinate(-12, -94)
+            new GeoJsonCoordinates(1, 1),
+            new GeoJsonCoordinates(43, 23),
+            new GeoJsonCoordinates(-12, -94)
         ];
 
         GeoJsonGeometryObject multiPoint = new GeoJsonMultiPoint(coords);
@@ -65,9 +65,9 @@ public class GeoJsonGeometrySerializationTests
             """);
 
         LineStringCoordinates coords = new([
-            new GeoJsonCoordinate(1, 1),
-            new GeoJsonCoordinate(2, 1),
-            new GeoJsonCoordinate(3, 1)
+            new GeoJsonCoordinates(1, 1),
+            new GeoJsonCoordinates(2, 1),
+            new GeoJsonCoordinates(3, 1)
         ]);
 
         GeoJsonGeometryObject lineString = new GeoJsonLineString(coords);
@@ -100,14 +100,14 @@ public class GeoJsonGeometrySerializationTests
         LineStringCoordinates[] coords =
         [
             new LineStringCoordinates([
-                new GeoJsonCoordinate(0, 0),
-                new GeoJsonCoordinate(0, 1),
-                new GeoJsonCoordinate(0, 2),
+                new GeoJsonCoordinates(0, 0),
+                new GeoJsonCoordinates(0, 1),
+                new GeoJsonCoordinates(0, 2),
             ]),
             new LineStringCoordinates([
-                new GeoJsonCoordinate(1, 1),
-                new GeoJsonCoordinate(2, 2),
-                new GeoJsonCoordinate(3, 3)
+                new GeoJsonCoordinates(1, 1),
+                new GeoJsonCoordinates(2, 2),
+                new GeoJsonCoordinates(3, 3)
             ]),
         ];
 
@@ -137,11 +137,11 @@ public class GeoJsonGeometrySerializationTests
 
         PolygonCoordinates coords = new([
                 new LinearRingCoordinates([
-                    new GeoJsonCoordinate(0, 0),
-                    new GeoJsonCoordinate(1, 0),
-                    new GeoJsonCoordinate(1, 1),
-                    new GeoJsonCoordinate(0, 1),
-                    new GeoJsonCoordinate(0, 0)
+                    new GeoJsonCoordinates(0, 0),
+                    new GeoJsonCoordinates(1, 0),
+                    new GeoJsonCoordinates(1, 1),
+                    new GeoJsonCoordinates(0, 1),
+                    new GeoJsonCoordinates(0, 0)
                 ])
             ]);
 
@@ -191,27 +191,27 @@ public class GeoJsonGeometrySerializationTests
         [
             new PolygonCoordinates([
                 new LinearRingCoordinates([
-                    new GeoJsonCoordinate(3, 0),
-                    new GeoJsonCoordinate(6, 0),
-                    new GeoJsonCoordinate(6, 3),
-                    new GeoJsonCoordinate(3, 3),
-                    new GeoJsonCoordinate(3, 0)
+                    new GeoJsonCoordinates(3, 0),
+                    new GeoJsonCoordinates(6, 0),
+                    new GeoJsonCoordinates(6, 3),
+                    new GeoJsonCoordinates(3, 3),
+                    new GeoJsonCoordinates(3, 0)
                 ]),
                 new LinearRingCoordinates([
-                    new GeoJsonCoordinate(4, 1),
-                    new GeoJsonCoordinate(4, 2),
-                    new GeoJsonCoordinate(5, 2),
-                    new GeoJsonCoordinate(5, 1),
-                    new GeoJsonCoordinate(4, 1)
+                    new GeoJsonCoordinates(4, 1),
+                    new GeoJsonCoordinates(4, 2),
+                    new GeoJsonCoordinates(5, 2),
+                    new GeoJsonCoordinates(5, 1),
+                    new GeoJsonCoordinates(4, 1)
                 ])
             ]),
             new PolygonCoordinates([
                 new LinearRingCoordinates([
-                    new GeoJsonCoordinate(0, 0),
-                    new GeoJsonCoordinate(1, 0),
-                    new GeoJsonCoordinate(1, 1),
-                    new GeoJsonCoordinate(0, 1),
-                    new GeoJsonCoordinate(0, 0)
+                    new GeoJsonCoordinates(0, 0),
+                    new GeoJsonCoordinates(1, 0),
+                    new GeoJsonCoordinates(1, 1),
+                    new GeoJsonCoordinates(0, 1),
+                    new GeoJsonCoordinates(0, 0)
                 ])
             ])
         ];
@@ -244,12 +244,12 @@ public class GeoJsonGeometrySerializationTests
             }
             """);
 
-        GeoJsonCoordinate pointCoord = new(12, 23);
+        GeoJsonCoordinates pointCoord = new(12, 23);
         GeoJsonPoint point = new(pointCoord);
 
         LineStringCoordinates lineStringCoords = new([
-            new GeoJsonCoordinate(12, 32),
-            new GeoJsonCoordinate(12, 40)
+            new GeoJsonCoordinates(12, 32),
+            new GeoJsonCoordinates(12, 40)
         ]);
 
         GeoJsonLineString lineString = new(lineStringCoords);

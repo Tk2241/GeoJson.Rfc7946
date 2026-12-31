@@ -5,11 +5,11 @@ using Tk.GeoJson.Rfc7946.Converters;
 namespace Tk.GeoJson.Rfc7946.Geometry;
 
 [JsonConverter(typeof(LineStringJsonConverter))]
-public class LineStringCoordinates : ICoordinatesCollection<GeoJsonCoordinate>
+public class LineStringCoordinates : ICoordinatesCollection<GeoJsonCoordinates>
 {
-    private readonly IList<GeoJsonCoordinate> _items;
+    private readonly IList<GeoJsonCoordinates> _items;
 
-    public LineStringCoordinates(IList<GeoJsonCoordinate> items)
+    public LineStringCoordinates(IList<GeoJsonCoordinates> items)
     {
         if (items.Count < 2)
         {
@@ -17,7 +17,7 @@ public class LineStringCoordinates : ICoordinatesCollection<GeoJsonCoordinate>
         }
 
         _items = items;
-        foreach (GeoJsonCoordinate coord in items)
+        foreach (GeoJsonCoordinates coord in items)
         {
             if (Dimensions == 0)
             {
@@ -31,12 +31,12 @@ public class LineStringCoordinates : ICoordinatesCollection<GeoJsonCoordinate>
         }
     }
 
-    public GeoJsonCoordinate this[int index] => _items[index];
+    public GeoJsonCoordinates this[int index] => _items[index];
     public int Count => _items.Count;
 
     public int Dimensions { get; }
 
-    public IEnumerator<GeoJsonCoordinate> GetEnumerator()
+    public IEnumerator<GeoJsonCoordinates> GetEnumerator()
     {
         return _items.GetEnumerator();
     }

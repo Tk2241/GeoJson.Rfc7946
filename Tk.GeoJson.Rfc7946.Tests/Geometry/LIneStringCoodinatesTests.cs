@@ -5,13 +5,13 @@ namespace Tk.GeoJson.Rfc7946.Tests.Geometry;
 
 public class LIneStringCoodinatesTests
 {
-    public static TheoryData<GeoJsonCoordinate[], string> LineStringTestData { get; } = 
+    public static TheoryData<GeoJsonCoordinates[], string> LineStringTestData { get; } = 
     [
-        new([new GeoJsonCoordinate(12.3232, 13.2143), new GeoJsonCoordinate(13.1233, 14.5678)], "[[12.3232,13.2143],[13.1233,14.5678]]")
+        new([new GeoJsonCoordinates(12.3232, 13.2143), new GeoJsonCoordinates(13.1233, 14.5678)], "[[12.3232,13.2143],[13.1233,14.5678]]")
         {
             TestDisplayName = "Valid 2D LineString"
         },
-        new([new GeoJsonCoordinate(12.3232, 13.2143, 1233), new GeoJsonCoordinate(13.1233, 14.5678, 1243)], "[[12.3232,13.2143,1233],[13.1233,14.5678,1243]]")
+        new([new GeoJsonCoordinates(12.3232, 13.2143, 1233), new GeoJsonCoordinates(13.1233, 14.5678, 1243)], "[[12.3232,13.2143,1233],[13.1233,14.5678,1243]]")
         {
             TestDisplayName = "Valid 3D LineString"
         }
@@ -19,7 +19,7 @@ public class LIneStringCoodinatesTests
 
     [Theory]
     [MemberData(nameof(LineStringTestData))]
-    public void Serialization_WithValidLineString_ReturnsLineStringCoordinatesArray(GeoJsonCoordinate[] coordinates, string expected)
+    public void Serialization_WithValidLineString_ReturnsLineStringCoordinatesArray(GeoJsonCoordinates[] coordinates, string expected)
     {
         LineStringCoordinates lineString = new(coordinates);
         string result = JsonSerializer.Serialize(lineString);
@@ -29,12 +29,12 @@ public class LIneStringCoodinatesTests
 
     [Theory]
     [MemberData(nameof(LineStringTestData))]
-    public void Deserialization_WithValidLineString_ReturnsLineStringCoordinates(GeoJsonCoordinate[] expected, string json)
+    public void Deserialization_WithValidLineString_ReturnsLineStringCoordinates(GeoJsonCoordinates[] expected, string json)
     {
         LineStringCoordinates expectedLineString = new(expected);
         LineStringCoordinates? result = JsonSerializer.Deserialize<LineStringCoordinates>(json);
 
-        Assert.Equal<GeoJsonCoordinate>(expectedLineString, result);
+        Assert.Equal<GeoJsonCoordinates>(expectedLineString, result);
     }
 
     [Fact]

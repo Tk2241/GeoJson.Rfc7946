@@ -5,15 +5,15 @@ namespace Tk.GeoJson.Rfc7946.Tests.Geometry;
 
 public class LinearRingCoordinatesTests
 {
-    public static TheoryData<GeoJsonCoordinate[], string> LinearRingTestData { get; } =
+    public static TheoryData<GeoJsonCoordinates[], string> LinearRingTestData { get; } =
     [
         new(
         [
-            new GeoJsonCoordinate(0, 0),
-            new GeoJsonCoordinate(1, 0),
-            new GeoJsonCoordinate(1, 1),
-            new GeoJsonCoordinate(0, 1),
-            new GeoJsonCoordinate(0, 0)
+            new GeoJsonCoordinates(0, 0),
+            new GeoJsonCoordinates(1, 0),
+            new GeoJsonCoordinates(1, 1),
+            new GeoJsonCoordinates(0, 1),
+            new GeoJsonCoordinates(0, 0)
         ],
         "[[0,0],[1,0],[1,1],[0,1],[0,0]]")
         {
@@ -21,11 +21,11 @@ public class LinearRingCoordinatesTests
         },
         new(
         [
-            new GeoJsonCoordinate(0, 0, 1),
-            new GeoJsonCoordinate(1, 0, 2),
-            new GeoJsonCoordinate(1, 1, 3),
-            new GeoJsonCoordinate(0, 1, 2),
-            new GeoJsonCoordinate(0, 0, 1)
+            new GeoJsonCoordinates(0, 0, 1),
+            new GeoJsonCoordinates(1, 0, 2),
+            new GeoJsonCoordinates(1, 1, 3),
+            new GeoJsonCoordinates(0, 1, 2),
+            new GeoJsonCoordinates(0, 0, 1)
         ],
         "[[0,0,1],[1,0,2],[1,1,3],[0,1,2],[0,0,1]]")
         {
@@ -35,7 +35,7 @@ public class LinearRingCoordinatesTests
 
     [Theory]
     [MemberData(nameof(LinearRingTestData))]
-    public void Serialization_WithValidLinearRing_ReturnsJsonString(GeoJsonCoordinate[] coords, string expected)
+    public void Serialization_WithValidLinearRing_ReturnsJsonString(GeoJsonCoordinates[] coords, string expected)
     {
         LinearRingCoordinates linearRing = new(coords);
         string result = JsonSerializer.Serialize(linearRing);
@@ -45,12 +45,12 @@ public class LinearRingCoordinatesTests
 
     [Theory]
     [MemberData(nameof(LinearRingTestData))]
-    public void Deserialization_WithValidLinearRing_ReturnsLinearRingCoordinates(GeoJsonCoordinate[] coords, string json)
+    public void Deserialization_WithValidLinearRing_ReturnsLinearRingCoordinates(GeoJsonCoordinates[] coords, string json)
     {
         LinearRingCoordinates expected = new(coords);
         LinearRingCoordinates? result = JsonSerializer.Deserialize<LinearRingCoordinates>(json);
 
-        Assert.Equal<GeoJsonCoordinate>(expected, result);
+        Assert.Equal<GeoJsonCoordinates>(expected, result);
     }
 
     [Theory]

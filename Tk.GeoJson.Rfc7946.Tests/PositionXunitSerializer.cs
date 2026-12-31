@@ -2,22 +2,22 @@
 using Tk.GeoJson.Rfc7946.Tests;
 using Xunit.Sdk;
 
-[assembly: RegisterXunitSerializer(typeof(PositionXunitSerializer), typeof(GeoJsonCoordinate))]
+[assembly: RegisterXunitSerializer(typeof(PositionXunitSerializer), typeof(GeoJsonCoordinates))]
 namespace Tk.GeoJson.Rfc7946.Tests;
 
-public sealed class PositionXunitSerializer : XunitSerializer<GeoJsonCoordinate>
+public sealed class PositionXunitSerializer : XunitSerializer<GeoJsonCoordinates>
 {
-    public override GeoJsonCoordinate Deserialize(Type type, string serializedValue)
+    public override GeoJsonCoordinates Deserialize(Type type, string serializedValue)
     {
         double[] coordinates = serializedValue[1..^2]
             .Split(',')
             .Select(double.Parse)
             .ToArray();
 
-        return new GeoJsonCoordinate(coordinates[0], coordinates[1], coordinates.Length >= 3 ? coordinates[2] : null);
+        return new GeoJsonCoordinates(coordinates[0], coordinates[1], coordinates.Length >= 3 ? coordinates[2] : null);
     }
 
-    public override string Serialize(GeoJsonCoordinate value)
+    public override string Serialize(GeoJsonCoordinates value)
     {
         return value.ToString();
     }

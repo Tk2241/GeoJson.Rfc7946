@@ -7,7 +7,7 @@ namespace Tk.GeoJson.Rfc7946.Geometry;
 /// </summary>
 public class GeoJsonPoint : GeoJsonGeometryObject
 {
-    public GeoJsonPoint(GeoJsonCoordinate coordinates, BoundingBox? bbox = null) : base(bbox)
+    public GeoJsonPoint(GeoJsonCoordinates coordinates, BoundingBox? bbox = null) : base(bbox)
     {
         Coordinates = coordinates;
     }
@@ -21,5 +21,5 @@ public class GeoJsonPoint : GeoJsonGeometryObject
     /// <remarks>Required; must be provided during object initialization.</remarks>
     [JsonPropertyName("coordinates")]
     [JsonPropertyOrder(2)]
-    public GeoJsonCoordinate Coordinates { get; }
+    public GeoJsonCoordinates Coordinates { get; }
 }

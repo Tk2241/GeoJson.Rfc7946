@@ -9,8 +9,8 @@ public sealed class LinearRingCoordinatesJsonConverter : JsonConverter<LinearRin
 {
     public override LinearRingCoordinates? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
-        JsonTypeInfo<GeoJsonCoordinate[]> coordinatesTypeInfo = options.GetTypeInfo<GeoJsonCoordinate[]>();
-        GeoJsonCoordinate[] coordinates = JsonSerializer.Deserialize(ref reader, coordinatesTypeInfo)
+        JsonTypeInfo<GeoJsonCoordinates[]> coordinatesTypeInfo = options.GetTypeInfo<GeoJsonCoordinates[]>();
+        GeoJsonCoordinates[] coordinates = JsonSerializer.Deserialize(ref reader, coordinatesTypeInfo)
             ?? throw new JsonException("Epected coordinate array, got null instead.");
 
         try
@@ -28,7 +28,7 @@ public sealed class LinearRingCoordinatesJsonConverter : JsonConverter<LinearRin
         GeoJsonCoordinateJsonConverter coordsConverter = new();
 
         writer.WriteStartArray();
-        foreach (GeoJsonCoordinate coordinate in value)
+        foreach (GeoJsonCoordinates coordinate in value)
         {
             coordsConverter.Write(writer, coordinate, options);
         }

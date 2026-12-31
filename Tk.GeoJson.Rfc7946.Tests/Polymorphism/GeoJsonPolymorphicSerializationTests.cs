@@ -17,7 +17,7 @@ public class GeoJsonPolymorphicSerializationTests
             }
             """);
 
-        GeoJsonCoordinate coord = new(43.4567, 65.1234);
+        GeoJsonCoordinates coord = new(43.4567, 65.1234);
         GeoJsonPoint point = new(coord);
 
         using JsonDocument resultJson = JsonSerializer.SerializeToDocument<GeoJsonObject>(point);
@@ -45,8 +45,8 @@ public class GeoJsonPolymorphicSerializationTests
             """);
 
         LineStringCoordinates lineString = new([
-            new GeoJsonCoordinate(0, 0, 0),
-            new GeoJsonCoordinate(1, 0, 2)
+            new GeoJsonCoordinates(0, 0, 0),
+            new GeoJsonCoordinates(1, 0, 2)
         ]);
 
         GeoJsonLineString lineStringGeo = new(lineString);
@@ -112,11 +112,11 @@ public class GeoJsonPolymorphicSerializationTests
         List<GeoJsonFeature<GeoJsonGeometryObject, TestProperties>> features = [];
 
         LinearRingCoordinates linearRing = new([
-                new GeoJsonCoordinate(0, 0),
-                new GeoJsonCoordinate(1, 0),
-                new GeoJsonCoordinate(1, 1),
-                new GeoJsonCoordinate(0, 1),
-                new GeoJsonCoordinate(0, 0)
+                new GeoJsonCoordinates(0, 0),
+                new GeoJsonCoordinates(1, 0),
+                new GeoJsonCoordinates(1, 1),
+                new GeoJsonCoordinates(0, 1),
+                new GeoJsonCoordinates(0, 0)
         ]);
 
         PolygonCoordinates polygonCoords = new([linearRing]);
@@ -130,7 +130,7 @@ public class GeoJsonPolymorphicSerializationTests
 
         features.Add(new(polygon, polygonProperties, 12));
 
-        GeoJsonMultiPoint multipoint = new([new GeoJsonCoordinate(3, 4), new GeoJsonCoordinate(5, 6)]);
+        GeoJsonMultiPoint multipoint = new([new GeoJsonCoordinates(3, 4), new GeoJsonCoordinates(5, 6)]);
         TestProperties multipointProperties = new()
         {
             Id = 13,

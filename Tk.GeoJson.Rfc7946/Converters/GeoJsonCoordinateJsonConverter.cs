@@ -5,11 +5,11 @@ using Tk.GeoJson.Rfc7946.Geometry;
 namespace Tk.GeoJson.Rfc7946.Converters;
 
 /// <summary>
-/// A <see cref="JsonConverter"/> that is responsible for converting a <see cref="GeoJsonCoordinate"/> to and from a JSON array.
+/// A <see cref="JsonConverter"/> that is responsible for converting a <see cref="GeoJsonCoordinates"/> to and from a JSON array.
 /// </summary>
-public sealed class GeoJsonCoordinateJsonConverter : JsonConverter<GeoJsonCoordinate>
+public sealed class GeoJsonCoordinateJsonConverter : JsonConverter<GeoJsonCoordinates>
 {
-    public override GeoJsonCoordinate Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override GeoJsonCoordinates Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.StartArray)
         {
@@ -32,13 +32,13 @@ public sealed class GeoJsonCoordinateJsonConverter : JsonConverter<GeoJsonCoordi
             position[i] = reader.GetDouble();
         }
 
-        return new GeoJsonCoordinate(
+        return new GeoJsonCoordinates(
             Longitude: position[0] ?? throw new JsonException("Expected at least two elements in Position array."), 
             Latitude: position[1] ?? throw new JsonException("Expected at least two elements in Position array."), 
             Altitude: position[2]);
     }
 
-    public override void Write(Utf8JsonWriter writer, GeoJsonCoordinate value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, GeoJsonCoordinates value, JsonSerializerOptions options)
     {
         writer.WriteStartArray();
         writer.WriteNumberValue(value.Longitude);
