@@ -13,7 +13,7 @@ In addition to the standard types, this package also provides additonal types to
 | `GeoJsonCoordinate` | A struct that represents a position array in a geometry. |
 | `BoundingBox` | A custom readonly collection type that represents a bounding box array. |
 | `LineStringCoordinates` | A readonly collection type that models a linestring array for a LineString or MultiLineString type. This will be a list of `GeoJsonCoordinate` instances. |
-| `LinearRingCoordinates` | A readonly collection type that models a linear ring used as components for a Polygon. This class inherits `LineStringCoordinates`. |
+| `LinearRingCoordinates` | A readonly collection type that models a linear ring used as components for a Polygon. This class derives from `LineStringCoordinates`. |
 | `PolygonCoordinates` | A readonly collection type that models a polygon used for Polygon and MultiPolygon. This will be a list of `LinearRingCoordinates`. |
 | `IGeoJsonGeometry` | An interface used by all standard GeoJSON geometry types. You can use this interface if you choose to use a union to represent a list of possible geometries. |
 
