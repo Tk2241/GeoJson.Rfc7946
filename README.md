@@ -47,10 +47,7 @@ The RFC standard also provides types to represent spacially bound data.
 This package also supports using union types for geometries like so.
 
 ```csharp
-public union PointOrLine(GeoJsonPoint, GeoJsonLineString) : IGeoJsonGeometry
-{
-	public GeoJsonObjectTypes Type => ((GeoJsonGeometryObject)Value).Type;
-}
+public union PointOrLine(GeoJsonPoint, GeoJsonLineString) : IGeoJsonGeometry;
 ```
 
 You also need to register `GeometryUnionTypesClassifierFactory` either to `JsonSerializerOptions`, `[JsonSourceGeneratedOptions]`, or by applying `[JsonUnion]` to the union type.
@@ -58,4 +55,4 @@ You also need to register `GeometryUnionTypesClassifierFactory` either to `JsonS
 ### Extending GeoJSON types
 
 You can Inherit from each of the provided GeoJSON types if you need to add additional properties.
-You are responseible for implementing [JSON polymorphism contracts](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/polymorphism#configure-polymorphism-with-the-contract-model) if you need to use polymorphic serialization or deserialization.
+You are responseible for defining [JSON polymorphism contracts](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/polymorphism#configure-polymorphism-with-the-contract-model) if you need to use polymorphic serialization or deserialization.
