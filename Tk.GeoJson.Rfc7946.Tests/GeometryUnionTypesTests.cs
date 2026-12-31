@@ -39,12 +39,6 @@ public class GeometryUnionTypesTests
     }
 }
 
-public readonly union InvalidUnionCase(GeoJsonPoint, string) : IGeoJsonGeometry
-{
-    public GeoJsonObjectTypes Type => ((GeoJsonGeometryObject)Value).Type;
-}
+public readonly union InvalidUnionCase(GeoJsonPoint, string) : IGeoJsonGeometry;
 
-public readonly union ValidUnion(GeoJsonPoint, GeoJsonMultiPoint) : IGeoJsonGeometry
-{
-    public GeoJsonObjectTypes Type => ((GeoJsonGeometryObject)Value).Type;
-}
+public readonly union ValidUnion(GeoJsonPoint, GeoJsonMultiPoint) : IGeoJsonGeometry;
