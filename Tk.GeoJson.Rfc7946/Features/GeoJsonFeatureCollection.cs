@@ -20,8 +20,7 @@ public class GeoJsonFeatureCollection<TFeature, TFeatureGeometry, TFeatureProper
         : base(bbox)
     {
         Type featureGeometry = Nullable.GetUnderlyingType(typeof(TFeatureGeometry)) ?? typeof(TFeatureGeometry);
-
-        if (!featureGeometry.IsAssignableTo(typeof(GeoJsonGeometryObject)) && !featureGeometry.IsAssignableTo(typeof(IUnion)))
+        if (!featureGeometry.IsAssignableTo(typeof(GeoJsonGeometryObject)) && !featureGeometry.IsDefined(typeof(UnionAttribute), false))
         {
             throw new ArgumentException($"Geometry should either be a standard GeoJSON geometry type or a union containing geometry types. Provided type: {featureGeometry.Name}");
         }
