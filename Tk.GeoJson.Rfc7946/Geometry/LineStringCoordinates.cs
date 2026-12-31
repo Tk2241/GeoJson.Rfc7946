@@ -2,7 +2,7 @@
 using System.Text.Json.Serialization;
 using Tk.GeoJson.Rfc7946.Converters;
 
-namespace Tk.GeoJson.Rfc7946;
+namespace Tk.GeoJson.Rfc7946.Geometry;
 
 [JsonConverter(typeof(LineStringJsonConverter))]
 public class LineStringCoordinates : ICoordinatesCollection<GeoJsonCoordinate>

@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using Tk.GeoJson.Rfc7946.Geometry;
 
 namespace Tk.GeoJson.Rfc7946.Tests.Geometry;
 

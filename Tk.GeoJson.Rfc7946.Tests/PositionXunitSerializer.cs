@@ -1,4 +1,4 @@
-﻿using Tk.GeoJson.Rfc7946;
+﻿using Tk.GeoJson.Rfc7946.Geometry;
 using Tk.GeoJson.Rfc7946.Tests;
 using Xunit.Sdk;
 
